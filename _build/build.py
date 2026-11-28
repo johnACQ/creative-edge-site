@@ -130,6 +130,15 @@ TOWNS = ["Vernon", "Coldstream", "Lavington", "Armstrong",
          "Enderby", "Lumby", "Salmon Arm", "Sicamous",
          "Kamloops", "Kelowna", "Penticton"]
 
+# SCHEMA_TOWNS (2026-11-28, Codex R1 S2): schema areaServed must match the LIVE
+# GBP serviceArea, which reads Vernon, Coldstream, Lavington, Armstrong, Enderby,
+# Lumby, Salmon Arm, Sicamous, Kelowna [v 2026-11-28 owner API HTTP 200, saved at
+# ~/.claude/apex/challenges/2026-11-28_092759_creative_edge/creative_edge_gbp_live.json].
+# Kamloops + Penticton stay on the form and in FAQ copy (TOWNS, John's L1505
+# override) but are out of schema until the GBP lists them. Change both together.
+SCHEMA_TOWNS = ["Vernon", "Coldstream", "Lavington", "Armstrong",
+                "Enderby", "Lumby", "Salmon Arm", "Sicamous", "Kelowna"]
+
 # Nav is the source of truth for site structure. Order matches his old site's
 # nav, with Commercial added. Mobile nav is a horizontal scroller, so the extra
 # tab costs nothing.
@@ -193,7 +202,7 @@ OPENING_HOURS = ("08:00", "17:00")
 
 
 def towns_json(towns=None):
-    return ",".join('{"@type":"City","name":"%s"}' % t for t in (towns or TOWNS))
+    return ",".join('{"@type":"City","name":"%s"}' % t for t in (towns or SCHEMA_TOWNS))
 
 
 def business_schema():
@@ -461,7 +470,11 @@ _CLARITY_INLINE = """
 </script>"""
 
 
-def head(title, desc, robots="index,follow", schema="", canon="", defer_tags=False):
+def head(title, desc, robots="index,follow", schema="", canon="", defer_tags=False, display_font=False):
+    if display_font and not defer_tags:
+        # A0.1 hero on an indexable page (2026-11-28): the fold H1 paints in Bebas
+        # Neue, so preload it like the paid LPs do (spec A0.1 font rule).
+        return _head(title, desc, robots, schema, canon, display_font=True)
     if defer_tags:
         h = _head(title, desc, robots, schema, canon, display_font=True)
         h = h.replace(TRACKING_NOTE, TRACKING_DEFERRED, 1)
@@ -595,7 +608,8 @@ def build_page(slug, title, desc, robots="index,follow", nav=True, service=None,
     parts = [
         head(title, desc, robots, schema_block(slug, service, crumbs, article),
              canon=f"{CANONICAL}/" if slug == "index" else f"{CANONICAL}/{slug}.html",
-             defer_tags=(slug.startswith("lp-") and not nav)),
+             defer_tags=(slug.startswith("lp-") and not nav),
+             display_font=("a01-media" in body)),
         header(f"{slug}.html", nav=nav),
         body.rstrip(),
         footer(with_nav=nav),
@@ -726,8 +740,15 @@ def main():
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         '<meta name="robots" content="noindex,follow">\n'
         '<title>Page not found | Creative Edge Outdoor Living</title>\n'
-        f'<link rel="stylesheet" href="{asset("css/site.css")}">\n'
+        # ROOT-RELATIVE on purpose (Codex R1 S4, 2026-11-28; matches the 404
+        # hand-branded in 31f1999): GitHub Pages serves this file at ANY missing
+        # path, so a relative href would resolve to /missing/css/site.css.
+        '<link rel="icon" type="image/png" href="/img/favicon-64.png">\n'
+        f'<link rel="stylesheet" href="/{asset("css/site.css")}">\n'
         '</head>\n<body id="top">\n'
+        '<header>\n'
+        f'  <a href="/"><img class="logo" src="/{asset("img/ce-lockup-white.svg")}" width="747" height="155" alt="Creative Edge Outdoor Living"></a>\n'
+        '</header>\n'
         '<section class="band"><div class="wrap" style="max-width:720px;text-align:center;padding:80px 0">\n'
         '<p class="kicker">Creative Edge Outdoor Living</p>\n'
         '<h1>That page has <span class="em">moved</span></h1>\n'
