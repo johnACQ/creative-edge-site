@@ -67,15 +67,13 @@ PAGES = [
     # Added 2026-11-28 (fleet SEO audit fix pack, audit_sites.md s4 item 1): GSC
     # 90d shows "outdoor kitchens vernon" 47 impressions at position 14 and "patio
     # design vernon" 31 at 29, with no page of their own. DRAFT until John's OK.
+    # patios-hardscape is NOT registered: Halo 100 = NEEDS WORK (Codex R2 B2), so its
+    # source sits in _build/drafts/ (never built, never in the sitemap, never linked).
+    # Registry entry to restore once it scores SHIP + John OKs: see _build/drafts/README.txt.
     dict(slug="outdoor-kitchens",
          service=("Outdoor Kitchen Design and Construction", "Outdoor kitchen construction"),
          title="Outdoor Kitchens Vernon BC | Designed Into the Whole Yard | Creative Edge",
          desc="Outdoor kitchens designed with the patio, seating, fire and lighting around them, and built by the same crew. Vernon and the North Okanagan. Free design consult."),
-
-    dict(slug="patios-hardscape",
-         service=("Patio and Hardscape Construction", "Hardscape construction"),
-         title="Patios &amp; Hardscape Vernon BC | Paths, Steps, Pool Decks | Creative Edge",
-         desc="Patios, paths, steps and pool decks built from the base up with the drainage planned, so they stay flat. Vernon and the North Okanagan. Free design consult."),
 
     # ---- blog posts ------------------------------------------------------
     # date = the day the post goes live (America/Vancouver). build.py skips any

@@ -159,7 +159,6 @@ NAV = [
 SERVICE_LINKS = [
     ("pools.html",            "Pools, spas &amp; cold plunges"),
     ("retaining-walls.html",  "Retaining walls"),
-    ("patios-hardscape.html", "Patios &amp; hardscape"),
     ("outdoor-living.html",   "Outdoor living"),
     ("outdoor-kitchens.html", "Outdoor kitchens"),
     ("design.html",           "Landscape design"),
@@ -243,7 +242,6 @@ CRUMB_PARENT = {
     "retaining-walls": "services",
     "outdoor-living": "services",
     "outdoor-kitchens": "services",
-    "patios-hardscape": "services",
     "blog-landscape-design-vernon": "blog",
     "blog-immerspa-pools-spas": "blog",
     "blog-spring-garden-refresh": "blog",
