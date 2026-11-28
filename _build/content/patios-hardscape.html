@@ -1,0 +1,206 @@
+<!-- DRAFT 2026-11-28 (fleet SEO audit fix pack). Not live. Nothing ships without John's OK.
+     Copy uses only facts already published elsewhere on this site. Open questions below are
+     HTML comments, which build.py strips, so none of them can reach the served page. -->
+<!-- [CONFIRM: Materials CE actually lays: pavers, natural flagstone, concrete, porcelain? The page only names pavers and flagstone because both appear in CE's own photos and renders.] -->
+<!-- [CONFIRM: Does CE build timber or composite decks? design.html lists 'decking' in the hardscape plan; confirm before 'decks' goes on this page.] -->
+<!-- [CONFIRM: Base depth / compaction method CE uses, if Blaine wants it published (a real differentiator, currently not stated).] -->
+<!-- [CONFIRM: Permission to name the 2-year limited warranty (intake 2026-07-29).] -->
+<!-- [CONFIRM: Hero is a 1024px photo (no 1600px or 800px variant). Swap for a larger finished patio photo when one arrives.] -->
+<!-- ============ 1. HERO, form above the fold ============ -->
+<section class="hero" id="top">
+  <div class="hero__bg"><img fetchpriority="high" src="img/ce-work-backyard-dusk.jpg" sizes="100vw" alt="Backyard at dusk with a paver path, block retaining wall, lit planting beds and lawn"></div>
+  <div class="wrap">
+    <div class="hero__grid">
+      <div class="h-copy">
+        <h1 class="eyebrow"><span class="pip"></span> Patios and hardscape in Vernon, BC</h1>
+        <p class="h1x">Your patio looks good the week it goes in. The base decides <span class="em">how it looks in year five</span>.</p>
+      </div>
+
+      <div class="h-support">
+        <p class="sub">Patios, paths, steps and the levels that make them work on your slope. Your base gets built and your drainage planned properly before the stone goes down. Twenty years in outdoor living, one crew from start to finish.</p>
+        <div class="htrust">
+          <span class="t"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V5z"/></svg> 20 years in outdoor living</span>
+          <span class="t"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg> Fully insured</span>
+          <span class="t"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21s-7-5.2-7-10a7 7 0 1114 0c0 4.8-7 10-7 10z"/><circle cx="12" cy="11" r="2.4"/></svg> Vernon based</span>
+        </div>
+      </div>
+
+      <div class="h-form">
+        <form class="form-card" id="lead" method="POST" action="#" novalidate>
+          <div class="fc-h">Book your free design consult</div>
+          <div class="fc-s">Takes 20 seconds. We call you back the same working day.</div>
+          <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="fc-prog"><i class="on" id="pg1"></i><i id="pg2"></i></div>
+
+          <div class="fc-step on" id="step1">
+            <div class="fc-q">What are you looking to build?</div>
+            <select name="reason" required>
+              <option value="" disabled selected>Choose one…</option>
+              <option>A new retaining wall</option>
+              <option>Replacing a wall that's failing</option>
+              <option>Patio, paths or hardscape</option>
+              <option>Full backyard with walls and levels</option>
+              <option>Not sure yet, I want ideas</option>
+            </select>
+
+            <div class="fc-q">How soon do you want it done?</div>
+            <select name="timeframe">
+              <option value="" disabled selected>Choose one…</option>
+              <option>As soon as possible</option>
+              <option>In the next month</option>
+              <option>This season</option>
+      <option>Next season</option>
+            </select>
+
+            <div class="fc-q">Where's the property?</div>
+            <select name="town" required>
+              <option value="" disabled selected>Choose your town…</option>
+              <option>Vernon</option>
+              <option>Coldstream</option>
+              <option>Lavington</option>
+              <option>Armstrong</option>
+              <option>Enderby</option>
+              <option>Lumby</option>
+              <option>Salmon Arm</option>
+              <option>Sicamous</option>
+              <option>Kamloops</option>
+              <option>Kelowna</option>
+              <option>Penticton</option>
+              <option>Other / nearby</option>
+            </select>
+
+            <button class="fc-btn" type="button" id="fcNext">Continue</button>
+            <div class="fc-err" id="fcErr">Pick an option for each question to continue.</div>
+            <div class="fc-micro">20 years in outdoor living · Fully insured
+              <span style="display:block;margin-top:8px;opacity:.85;font-size:.92em;line-height:1.5">By submitting you agree to receive calls, texts and emails from Creative Edge Outdoor Living about your project. Message and data rates may apply. Reply STOP to opt out.</span>
+            </div>
+          </div>
+
+          <div class="fc-step" id="step2">
+            <button type="button" class="fc-back" id="fcBack">&larr; Back</button>
+            <div class="fc-q" style="margin-top:0">Last step, who should we call?</div>
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+            <label for="email">Email</label>
+            <div class="fc-hint">So we can send your design and budget in writing.</div>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required>
+    <label for="address">Property address</label>
+    <div class="fc-hint">So we can look at the site before we call.</div>
+    <input id="address" name="address" type="text" autocomplete="street-address" required>
+            <button class="fc-btn" type="submit">Book my free design consult</button>
+            <div class="fc-micro">20 years in outdoor living · Fully insured
+              <span style="display:block;margin-top:8px;opacity:.85;font-size:.92em;line-height:1.5">By submitting you agree to receive calls, texts and emails from Creative Edge Outdoor Living about your project. Message and data rates may apply. Reply STOP to opt out.</span>
+            </div>
+          </div>
+        </form>
+
+        <div class="form-card fc-done" id="done" style="margin-top:0">
+          <div class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <div class="fc-h">Got it, thank you.</div>
+          <p style="color:var(--muted);margin-top:8px;font-size:14.5px">We'll call you back to book your free design consult. Want to talk now? Call <a href="tel:+12508126112" style="color:var(--brand-2);font-weight:700">(250) 812 6112</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. PROBLEM ============ -->
+<section class="band">
+  <div class="wrap">
+    <p class="kicker">Why patios go wrong</p>
+    <h2>The part that decides how a patio ages is <span class="em">under the stone</span>.</h2>
+    <p class="lede">Stone and pavers are what you pick. What keeps them flat is the base under them and where the water goes when it rains, and that's where a rushed job saves its time.</p>
+    <div class="pains">
+      <div class="pain"><span class="pi">!</span> A low spot shows up after the first winter and holds a puddle every time it rains.</div>
+      <div class="pain"><span class="pi">!</span> Water runs toward the house instead of away from it.</div>
+      <div class="pain"><span class="pi">!</span> It's big enough for a table, but not for the chairs pulled out around it.</div>
+      <div class="pain"><span class="pi">!</span> The steps down to the lawn were an afterthought, and you can tell.</div>
+    </div>
+    <div class="callout"><b>Your patio gets built from the base up, with the water planned for.</b> Then your paths and steps get laid out with the rest of your yard, so the levels work with your lot instead of fighting it. And you get called back the same working day, because what people around here say about getting a backyard built is four words long: never get a call back.</div>
+  </div>
+</section>
+
+<!-- ============ 3. WHAT WE BUILD ============ -->
+<section class="band band--alt">
+  <div class="wrap">
+    <p class="kicker">What you can build</p>
+    <h2>The hard surfaces <span class="em">the rest of the yard sits on</span>.</h2>
+    <div class="svcs">
+      <div class="svc"><div class="t">Patios</div><p>Sized for how you actually use them: the table with the chairs pulled out, the lounge, the fire pit and the walk between them.</p></div>
+      <div class="svc"><div class="t">Paths and walkways</div><p>Paver paths and stone walkways that take you where you actually walk, with lighting planned along the edge.</p></div>
+      <div class="svc"><div class="t">Steps and levels</div><p>Most lots around Vernon have some slope. Steps, landings and levels get decided together so each part of the yard is somewhere you can use.</p></div>
+      <div class="svc"><div class="t">Pool decks</div><p>The deck around a pool is the patio you use most. It gets designed with the pool, not added after it. <a class="go" href="pools.html">Pools &rarr;</a></p></div>
+    </div>
+    <p class="lede" style="margin-top:22px">Need to hold back a slope first? That's a <a class="go" href="retaining-walls.html">retaining wall</a> job, built by the same crew. Working with a steep lot? Read <a class="go" href="blog-building-on-a-slope-north-okanagan.html">building on a slope in the North Okanagan</a>.</p>
+  </div>
+</section>
+
+<!-- ============ 4. HOW IT WORKS ============ -->
+<section class="band">
+  <div class="wrap">
+    <p class="kicker">How it works</p>
+    <h2>From first call to finished yard, one crew.</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h4>You tell us what you're picturing</h4><p>Fill in the form or call. We get back to you the same working day.</p></div>
+      <div class="step"><div class="n">2</div><h4>We walk your property, free</h4><p>You show us the slope, where water runs, how your doors open onto the yard and how machines get in.</p></div>
+      <div class="step"><div class="n">3</div><h4>A real budget number</h4><p>We cost from built-in kits, so you get a genuine budget range in minutes rather than weeks. It's a budget, not a final quote.</p></div>
+      <div class="step"><div class="n">4</div><h4>Drawn, then built</h4><p>You see your paved areas, paths, steps and levels in 2D and 3D first, then the people who drew them build them.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. PROOF ============ -->
+<section class="band band--alt">
+  <div class="wrap">
+    <p class="kicker">Finished work</p>
+    <h2>What it looks like <span class="em">when it's done</span>.</h2>
+    <div class="gal gal--built">
+      <figure class="w2"><img src="img/ce-work-backyard-dusk.jpg" width="1024" height="683" loading="lazy" alt="Backyard at dusk with a block retaining wall, lit beds, lawn and a paver path beside a covered deck"><figcaption>Paver path, wall and lighting at dusk</figcaption></figure>
+      <figure><img src="img/ce-pool-paver-deck.jpg" width="620" height="619" loading="lazy" alt="Freeform pool set into a large paver deck"><figcaption>Freeform pool and paver deck</figcaption></figure>
+      <figure><img src="img/ce-work-path-lighting.jpg" width="1024" height="683" loading="lazy" alt="Paver path edged with river rock and low landscape lighting running along a lawn"><figcaption>Path lighting along the bed edge</figcaption></figure>
+      <figure><img src="img/BROWN-RESIDENCE_CREATIVE-EDGE-LANDSCAPING_PERSPECTIVE_15.jpg" width="1600" height="900" loading="lazy" alt="3D design perspective of a lakefront property with pool, putting green and flagstone paths"><figcaption>Design perspective: flagstone paths and levels</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. OFFER + DISQUALIFIER ============ -->
+<section class="band">
+  <div class="wrap">
+    <div class="offer">
+      <p class="kicker" style="text-align:center">The offer</p>
+      <h2>A free design consult, and a real number <span class="em">while we're standing in your yard</span>.</h2>
+      <p class="lede" style="margin:16px auto 0">You get your property walked, your levels and drainage looked at, and a budget range you can plan around. No charge, no obligation.</p>
+      <p class="warn">The honest part: we won't be the cheapest quote you get, and the base is a big part of why. If someone has quoted you a lot less, ask them how deep they're digging and where the water goes. If price is the only thing that matters here, we're probably not your crew. If you want a patio that's still flat in year five, built by the people who drew it, that's the job.</p>
+      <div style="margin-top:24px"><a class="cta-btn" href="#lead" onclick="var f=document.querySelector('form.form-card');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});}">Book my free design consult
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. FAQ ============ -->
+<section class="band band--alt">
+  <div class="wrap">
+    <p class="kicker">Common questions</p>
+    <h2>Patios and hardscape, answered.</h2>
+    <div class="faq">
+      <details><summary>Why do patios sink or go uneven?</summary><p>Almost always the base or the water. If the base isn't deep enough or properly compacted, the stone settles unevenly, and if water sits under it, freeze and thaw do the rest. Both are invisible once your patio is down, which is why your build starts there.</p></details>
+      <details><summary>Which material should I use?</summary><p>It depends on how you use the space, how it sits with the house and your budget. You see the options in place on your own yard, in the design, before you choose.</p></details>
+      <details><summary>Can you build a patio on a sloped yard?</summary><p>Yes. Most lots around here have some slope. Your levels, steps and drainage get worked out together, and if part of your slope needs holding back, the wall gets designed in with your patio.</p></details>
+      <details><summary>Can you give me a rough number before I commit to anything?</summary><p>Yes. The design consult is free, and we cost from built-in kits, so you get a genuine budget range in minutes rather than weeks. It's a budget, not a final quote. Access, rock and material choices can move it, and we'll tell you which apply to your yard.</p></details>
+      <details><summary>Which towns do you cover?</summary><p>Vernon and the North Okanagan. Coldstream, Lavington, Armstrong, Enderby, Lumby, and up to Salmon Arm and Sicamous. Projects in Kamloops, Kelowna and Penticton get taken on too. Pick your town on the form and you'll hear straight away whether your property is covered.</p></details>
+      <details><summary>Are you insured?</summary><p>Yes, fully insured. You can get a copy of the certificate of insurance before any work starts.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. FINAL CTA ============ -->
+<section class="band final">
+  <div class="wrap">
+    <h2>Tell us what you're picturing.</h2>
+    <p class="lede" style="margin:16px auto 26px">You'll get your levels looked at and a number you can plan around.</p>
+    <a class="cta-btn" href="#lead" onclick="var f=document.querySelector('form.form-card');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});}">Book my free design consult
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>

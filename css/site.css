@@ -383,3 +383,16 @@
     html.a01-open .sticky-cta{display:none}
   }
 
+
+  /* SEO H1 SWAP (2026-11-28 fleet SEO audit, audit_sites.md s4 item 2). On the
+     service pages the H1 now names the service + area and sits in the slot the
+     eyebrow pill / kicker used to hold, so it keeps that look. The voice line it
+     replaced stays as the big display line, as .h1x, with the old h1 styling.
+     Net visual change: none. Semantic change: the H1 says what the page is. */
+  h1.eyebrow,h1.kicker{line-height:1.3;max-width:none;text-shadow:none}
+  .h1x{font-weight:800;font-size:clamp(30px,3.7vw,44px);line-height:1.08;letter-spacing:-.022em;max-width:19ch;
+    text-shadow:0 2px 24px rgba(0,0,0,.55)}
+  .h1x .em{color:var(--brand-2)}
+  .band .h1x{text-shadow:none;max-width:20ch}
+  .hero--bright .h1x{text-shadow:0 2px 10px rgba(0,0,0,.35)}
+  @media(max-width:860px){ .h1x{font-size:clamp(27px,7.4vw,33px)} }

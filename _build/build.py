@@ -103,6 +103,11 @@ def asset(rel):
 PHONE_HREF = "+12508126112"
 PHONE_TEXT = "(250) 812 6112"
 IG = "https://www.instagram.com/creative_edge_landscaping_/"
+# Facebook page 404732346210130 (the page CE's Meta ads run from, client record
+# meta.page_id). [v 2026-11-28 curl: facebook.com/404732346210130 301 ->
+# facebook.com/CreativeEdgeLandscaping/, which returns 200]. Added to sameAs on
+# the 2026-11-28 fleet SEO audit (audit_sites.md section 4 item 6).
+FB = "https://www.facebook.com/CreativeEdgeLandscaping/"
 
 # ⛔ STAGING FLAG — flip to False AT THE DOMAIN CUTOVER, the same minute you
 # delete robots.txt. Leave it True and the real site launches invisible.
@@ -138,6 +143,18 @@ NAV = [
     ("commercial.html",     "Commercial"),
     ("blog.html",           "Blog"),
     ("contact.html",        "Contact"),
+]
+
+# Service pages, for the footer services row (added 2026-11-28). Not the top nav:
+# the nav stays the old site's 8 tabs + Commercial.
+SERVICE_LINKS = [
+    ("pools.html",            "Pools, spas &amp; cold plunges"),
+    ("retaining-walls.html",  "Retaining walls"),
+    ("patios-hardscape.html", "Patios &amp; hardscape"),
+    ("outdoor-living.html",   "Outdoor living"),
+    ("outdoor-kitchens.html", "Outdoor kitchens"),
+    ("design.html",           "Landscape design"),
+    ("commercial.html",       "Commercial"),
 ]
 
 # Canonical host for structured data. NON-www deliberately: the live server
@@ -192,7 +209,10 @@ def business_schema():
         f'"image":"{CANONICAL}/img/ce-lockup-1200.png",'
         f'"logo":"{CANONICAL}/img/ce-lockup-1200.png",'
         '"address":{"@type":"PostalAddress",'
-        '"streetAddress":"Unit 2, 609 Kalamalka Lake Road","addressLocality":"Vernon",'
+        # addressLines exactly as the GBP stores them: "609 Kalamalka Lake Rd" /
+        # "Unit 2" (2026-11-04 PATCH, client record). Order and abbreviation
+        # now match the profile character for character (2026-11-28 audit).
+        '"streetAddress":"609 Kalamalka Lake Rd, Unit 2","addressLocality":"Vernon",'
         '"addressRegion":"BC","postalCode":"V1T 7M4","addressCountry":"CA"},'
         '"geo":{"@type":"GeoCoordinates","latitude":50.2451592,"longitude":-119.2646926},'
         f'"areaServed":[{towns_json()}],'
@@ -200,7 +220,10 @@ def business_schema():
         f'"dayOfWeek":[{days}],"opens":"{OPENING_HOURS[0]}","closes":"{OPENING_HOURS[1]}"}}],'
         f'"hasMap":"{GBP_MAPS_URI}",'
         '"founder":{"@type":"Person","name":"Blaine Cusack"},'
-        f'"sameAs":["{IG}"]}}'
+        # sameAs = every profile that IS this business: the GBP (same cid as
+        # hasMap), Facebook and Instagram. 2026-11-28 audit: Instagram alone
+        # left the GBP unlinked from the site's own entity.
+        f'"sameAs":["{GBP_MAPS_URI}","{FB}","{IG}"]}}'
     )
 
 
@@ -210,6 +233,8 @@ def business_schema():
 CRUMB_PARENT = {
     "retaining-walls": "services",
     "outdoor-living": "services",
+    "outdoor-kitchens": "services",
+    "patios-hardscape": "services",
     "blog-landscape-design-vernon": "blog",
     "blog-immerspa-pools-spas": "blog",
     "blog-spring-garden-refresh": "blog",
@@ -517,7 +542,12 @@ def footer(with_nav=True):
     cols = "".join(
         f'<a href="{h}">{label}</a><span>·</span>' for h, label in NAV
     ).rstrip("<span>·</span>")
+    # SERVICES ROW (2026-11-28 audit): every service page is linked from the
+    # footer of every nav page, so no service page depends on one tile to be found.
+    svc = "".join(f'<a href="{h}">{label}</a><span>·</span>' for h, label in SERVICE_LINKS
+                  ).removesuffix("<span>·</span>")
     navrow = (f'\n  <div class="wrap fl" style="margin-top:12px">{cols}</div>'
+              f'\n  <div class="wrap fl" style="margin-top:12px">{svc}</div>'
               if with_nav else "")
     # Row 1 names the BUSINESS, so it carries the trading brand. The copyright
     # line below names the LEGAL ENTITY and keeps "Creative Edge Landscaping
@@ -526,7 +556,7 @@ def footer(with_nav=True):
     return f"""<footer>
   <div class="wrap fl">
     <span>Creative Edge Outdoor Living</span><span>·</span><span>Fully insured</span><span>·</span>
-    <span>Unit 2, 609 Kalamalka Lake Rd, Vernon, BC V1T 7M4</span><span>·</span>
+    <span>609 Kalamalka Lake Rd, Unit 2, Vernon, BC V1T 7M4</span><span>·</span>
     <span><a href="tel:{PHONE_HREF}">{PHONE_TEXT}</a></span>
   </div>{navrow}
   <div class="wrap fl" style="margin-top:12px">
