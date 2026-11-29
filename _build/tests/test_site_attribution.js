@@ -169,6 +169,17 @@ async function payloadTests() {
     console.log('ok  - payload: legacy cookies derive google-ads');
   }
   {
+    // Codex S1: an id-only URL keeps the id (channel stays website)
+    const j = makeJar();
+    const p = await submit('https://x.ca/lp-pools.html?ad_id=888', j);
+    assert.strictEqual(p.ad_id, '888');
+    assert.strictEqual(p.source, 'website');
+    const q = await submit('https://x.ca/lp-pools.html?utm_source=google&utm_medium=cpc&ad_id=777', makeJar());
+    assert.strictEqual(q.source, 'google-ads');
+    assert.strictEqual(q.ad_id, '777');
+    console.log('ok  - payload: ad_id-only URL keeps the id');
+  }
+  {
     const j = makeJar();
     const p = await submit('https://x.ca/pools.html', j);
     assert.strictEqual(p.source, 'website');
@@ -183,7 +194,7 @@ async function payloadTests() {
     try { fn(); pass++; console.log('ok  - ' + name); }
     catch (e) { fail++; console.log('FAIL- ' + name + ': ' + e.message); }
   }
-  try { await payloadTests(); pass += 4; }
+  try { await payloadTests(); pass += 5; }
   catch (e) { fail++; console.log('FAIL- payload: ' + e.message); }
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);

@@ -65,10 +65,12 @@ if(typeof module!=='undefined'&&module.exports){module.exports={ceDeriveSource:c
       // Values are URI-encoded: Meta campaign/ad names carry spaces and symbols.
       var touch=ceDeriveSource({gclid:p.get('gclid'),wbraid:p.get('wbraid'),gbraid:p.get('gbraid'),
         fbclid:p.get('fbclid'),utm_source:p.get('utm_source'),utm_medium:p.get('utm_medium')});
-      var hasUtm=CE_ATTR.some(function(k){return k.indexOf('utm_')===0&&p.get(k);});
-      if(touch!=='website'||hasUtm){
+      // Any attribution param counts as a touch, even alone (?ad_id=888 keeps
+      // the id; its channel stays unknown and is derived at submit time).
+      var hasAttr=CE_ATTR.some(function(k){return p.get(k);});
+      if(touch!=='website'||hasAttr){
         CE_ATTR.forEach(function(k){setA('_'+k,p.get(k)||'');});
-        setA('_ce_src',touch);
+        setA('_ce_src',touch==='website'?'':touch);
       }
       var g=getC('_gclid'), f=document.querySelector('form.form-card');
       if(g&&f&&!f.querySelector('[name=gclid]')){var i=document.createElement('input');i.type='hidden';i.name='gclid';i.value=g;f.appendChild(i);}
