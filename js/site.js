@@ -1,3 +1,33 @@
+// ---- ad-level attribution helpers (2026-11-29, shared by capture + submit) ----
+// Every key the page keeps for "which ad brought this lead". All cookied as _<key>.
+var CE_ATTR=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id',
+  'ad_id','adset_id','campaign_id','adgroup_id','keyword','matchtype','fbclid'];
+// The click decides the channel, never the page path (lp- pages take Google AND
+// Meta traffic; the old path rule labelled every Google click on them 'meta-lp').
+function ceDeriveSource(a){
+  a=a||{};
+  var us=String(a.utm_source||'').toLowerCase(), um=String(a.utm_medium||'').toLowerCase();
+  if(a.gclid||a.wbraid||a.gbraid) return 'google-ads';
+  if(a.fbclid||['fb','facebook','ig','instagram','meta'].indexOf(us)>=0) return 'meta-ads';
+  if(us==='googlebusinessprofile') return 'gbp';
+  // iOS Link Tracking Protection strips gclid but leaves the utm suffix behind
+  if(us==='google'&&['cpc','ppc','paid','paidsearch'].indexOf(um)>=0) return 'google-ads';
+  if(us) return us;
+  return 'website';
+}
+// Page slug: last path segment minus .html; root (and /index.html) -> 'index'.
+function cePageSlug(pathname){
+  var seg=String(pathname||'').split('/').filter(Boolean).pop()||'index';
+  return seg.replace(/\.html$/,'')||'index';
+}
+function ceGetA(n){
+  var v=('; '+document.cookie).split('; '+n+'=');
+  if(v.length!==2) return '';
+  v=v.pop().split(';').shift();
+  try{return decodeURIComponent(v);}catch(_){return v;}   // pre-2026-11-29 cookies were raw
+}
+if(typeof module!=='undefined'&&module.exports){module.exports={ceDeriveSource:ceDeriveSource,cePageSlug:cePageSlug,CE_ATTR:CE_ATTR};}
+
 // Record phone taps separately from accepted form leads.
 // GA4-only: a tap does not prove a connected call. Preserve tel: navigation.
   (function(){
@@ -12,6 +42,8 @@
   (function(){
     function setC(n,v){document.cookie=n+'='+v+';path=/;max-age='+(90*86400)+';SameSite=Lax';}
     function getC(n){var v=('; '+document.cookie).split('; '+n+'=');return v.length===2?v.pop().split(';').shift():'';}
+    // empty value = expire the cookie, so a replaced touch leaves no stale keys behind
+    function setA(n,v){document.cookie=n+'='+encodeURIComponent(v)+';path=/;max-age='+(v?90*86400:0)+';SameSite=Lax';}
     try{
       var p=new URLSearchParams(location.search);
       if(p.get('gclid'))setC('_gclid',p.get('gclid'));
@@ -22,11 +54,22 @@
       if(p.get('wbraid'))setC('_wbraid',p.get('wbraid'));
       if(p.get('gbraid'))setC('_gbraid',p.get('gbraid'));
       if(p.get('fbclid'))setC('_fbc','fb.1.'+Date.now()+'.'+p.get('fbclid'));
-      // utm capture: cookied on landing so a visitor who converts on a later page
-      // (or later session, 90d) keeps campaign attribution
-      ['utm_source','utm_medium','utm_campaign'].forEach(function(k){
-        if(p.get(k))setC('_'+k,p.get(k));
-      });
+      // ---- ad-level attribution set (2026-11-29) ----
+      // Cookied on landing so a visitor who converts on a later page (or a later
+      // session, 90d) keeps the ad that brought them. The set is written as ONE
+      // unit and only when this URL carries an attributed touch (a click id or
+      // any utm_*): a later bare visit never clobbers it, a new paid click
+      // replaces all of it (so a Meta click never inherits an old Google keyword).
+      // Click-id cookies above are deliberately NOT cleared: Google/Meta still
+      // need them to match their own conversions.
+      // Values are URI-encoded: Meta campaign/ad names carry spaces and symbols.
+      var touch=ceDeriveSource({gclid:p.get('gclid'),wbraid:p.get('wbraid'),gbraid:p.get('gbraid'),
+        fbclid:p.get('fbclid'),utm_source:p.get('utm_source'),utm_medium:p.get('utm_medium')});
+      var hasUtm=CE_ATTR.some(function(k){return k.indexOf('utm_')===0&&p.get(k);});
+      if(touch!=='website'||hasUtm){
+        CE_ATTR.forEach(function(k){setA('_'+k,p.get(k)||'');});
+        setA('_ce_src',touch);
+      }
       var g=getC('_gclid'), f=document.querySelector('form.form-card');
       if(g&&f&&!f.querySelector('[name=gclid]')){var i=document.createElement('input');i.type='hidden';i.name='gclid';i.value=g;f.appendChild(i);}
     }catch(_){}
@@ -84,12 +127,21 @@
       this.reportValidity&&this.reportValidity();return;}
     function getC(n){var v=('; '+document.cookie).split('; '+n+'=');return v.length===2?v.pop().split(';').shift():'';}
     var eid='ce-'+Date.now()+'-'+Math.floor(Math.random()*1e6);       // shared id: browser + server dedupe
+    // Channel: the touch cookied on landing wins; a visitor cookied before
+    // 2026-11-29 (no _ce_src yet) is derived from whatever click ids they hold.
+    var src=ceGetA('_ce_src')||ceDeriveSource({gclid:getC('_gclid'),wbraid:getC('_wbraid'),
+      gbraid:getC('_gbraid'),fbclid:ceGetA('_fbclid')||getC('_fbc'),
+      utm_source:ceGetA('_utm_source'),utm_medium:ceGetA('_utm_medium')});
     var payload={name:this.name.value,phone:this.phone.value,email:this.email.value,
       address:this.address.value.trim(),town:town,reason:reason,timeframe:timeframe,
-      page:(location.pathname.split('/').pop()||'lp').replace('.html',''),
+      page:cePageSlug(location.pathname),
       gclid:getC('_gclid'),wbraid:getC('_wbraid'),gbraid:getC('_gbraid'),
-      fbp:getC('_fbp'),fbc:getC('_fbc'),event_id:eid,source:(location.pathname.split('/').pop()||'').indexOf('lp-')===0?'meta-lp':'website',
-      utm_source:getC('_utm_source'),utm_medium:getC('_utm_medium'),utm_campaign:getC('_utm_campaign')};
+      fbp:getC('_fbp'),fbc:getC('_fbc'),event_id:eid,source:src,
+      utm_source:ceGetA('_utm_source'),utm_medium:ceGetA('_utm_medium'),utm_campaign:ceGetA('_utm_campaign'),
+      utm_content:ceGetA('_utm_content'),utm_term:ceGetA('_utm_term'),utm_id:ceGetA('_utm_id'),
+      ad_id:ceGetA('_ad_id'),adset_id:ceGetA('_adset_id'),campaign_id:ceGetA('_campaign_id'),
+      adgroup_id:ceGetA('_adgroup_id'),keyword:ceGetA('_keyword'),matchtype:ceGetA('_matchtype'),
+      fbclid:ceGetA('_fbclid')};
     // Confirm lead acceptance before showing success or counting a conversion.
     var form=this, submitButton=this.querySelector('[type="submit"]');
     var error=this.querySelector('.fc-submit-error');
