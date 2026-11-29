@@ -180,6 +180,17 @@ async function payloadTests() {
     console.log('ok  - payload: ad_id-only URL keeps the id');
   }
   {
+    // Codex round 2: an ID-only visit after a Google visit does not inherit google-ads
+    const j = makeJar();
+    await submit('https://x.ca/lp-pools.html?gclid=G1&utm_source=google&utm_medium=cpc&ad_id=777', j);
+    const b = await submit('https://x.ca/lp-pools.html?ad_id=888', j);
+    assert.strictEqual(b.source, 'website');
+    assert.strictEqual(b.ad_id, '888');
+    assert.strictEqual(b.utm_source, '', 'stored google utm dropped');
+    assert.strictEqual(b.gclid, 'G1', 'click-id cookie kept for platform matching');
+    console.log('ok  - payload: ID-only after Google is website, set rebuilt');
+  }
+  {
     const j = makeJar();
     const p = await submit('https://x.ca/pools.html', j);
     assert.strictEqual(p.source, 'website');
@@ -194,7 +205,7 @@ async function payloadTests() {
     try { fn(); pass++; console.log('ok  - ' + name); }
     catch (e) { fail++; console.log('FAIL- ' + name + ': ' + e.message); }
   }
-  try { await payloadTests(); pass += 5; }
+  try { await payloadTests(); pass += 6; }
   catch (e) { fail++; console.log('FAIL- payload: ' + e.message); }
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);

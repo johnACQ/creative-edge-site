@@ -65,12 +65,14 @@ if(typeof module!=='undefined'&&module.exports){module.exports={ceDeriveSource:c
       // Values are URI-encoded: Meta campaign/ad names carry spaces and symbols.
       var touch=ceDeriveSource({gclid:p.get('gclid'),wbraid:p.get('wbraid'),gbraid:p.get('gbraid'),
         fbclid:p.get('fbclid'),utm_source:p.get('utm_source'),utm_medium:p.get('utm_medium')});
-      // Any attribution param counts as a touch, even alone (?ad_id=888 keeps
-      // the id; its channel stays unknown and is derived at submit time).
+      // LAST-TOUCH: any attribution param counts as a touch, even alone. The
+      // whole stored set INCLUDING the stored channel is dropped and rebuilt from
+      // this URL only, so ?ad_id=888 after an earlier Google visit is 'website',
+      // never an inherited google-ads (Codex round 2). Click-id cookies stay.
       var hasAttr=CE_ATTR.some(function(k){return p.get(k);});
       if(touch!=='website'||hasAttr){
         CE_ATTR.forEach(function(k){setA('_'+k,p.get(k)||'');});
-        setA('_ce_src',touch==='website'?'':touch);
+        setA('_ce_src',touch);
       }
       var g=getC('_gclid'), f=document.querySelector('form.form-card');
       if(g&&f&&!f.querySelector('[name=gclid]')){var i=document.createElement('input');i.type='hidden';i.name='gclid';i.value=g;f.appendChild(i);}
@@ -129,8 +131,9 @@ if(typeof module!=='undefined'&&module.exports){module.exports={ceDeriveSource:c
       this.reportValidity&&this.reportValidity();return;}
     function getC(n){var v=('; '+document.cookie).split('; '+n+'=');return v.length===2?v.pop().split(';').shift():'';}
     var eid='ce-'+Date.now()+'-'+Math.floor(Math.random()*1e6);       // shared id: browser + server dedupe
-    // Channel: the touch cookied on landing wins; a visitor cookied before
-    // 2026-11-29 (no _ce_src yet) is derived from whatever click ids they hold.
+    // Channel: the touch cookied on landing wins, 'website' included; only a
+    // visitor cookied before 2026-11-29 (no _ce_src at all) is derived from the
+    // click ids they still hold.
     var src=ceGetA('_ce_src')||ceDeriveSource({gclid:getC('_gclid'),wbraid:getC('_wbraid'),
       gbraid:getC('_gbraid'),fbclid:ceGetA('_fbclid')||getC('_fbc'),
       utm_source:ceGetA('_utm_source'),utm_medium:ceGetA('_utm_medium')});
