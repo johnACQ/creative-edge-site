@@ -647,7 +647,10 @@ def build_page(slug, title, desc, robots="index,follow", nav=True, service=None,
         header(f"{slug}.html", nav=nav),
         body.rstrip(),
         footer(with_nav=nav),
-        f'<script src="{asset("js/site.js")}" defer></script>\n</body>\n</html>',
+        f'<script src="{asset("js/site.js")}" defer></script>\n'
+        + (f'<script src="{asset("js/lp-steps.js")}" defer></script>\n'
+           if slug.startswith("lp-") else "")
+        + '</body>\n</html>',
     ]
     return strip_comments("\n".join(parts) + "\n")
 
