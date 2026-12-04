@@ -484,7 +484,7 @@ def head(title, desc, robots="index,follow", schema="", canon="", defer_tags=Fal
         # Neue, so preload it like the paid LPs do (spec A0.1 font rule).
         return _head(title, desc, robots, schema, canon, display_font=True)
     if defer_tags:
-        h = _head(title, desc, robots, schema, canon, display_font=True)
+        h = _head(title, desc, robots, schema, canon, display_font=display_font)
         h = h.replace(TRACKING_NOTE, TRACKING_DEFERRED, 1)
         h = h.replace(_CLARITY_INLINE.replace("{{", "{").replace("}}", "}"), "", 1)
         assert TRACKING_DEFERRED in h and "clarity.ms/tag/\"+i" not in h, "deferred tag swap failed"
@@ -616,7 +616,9 @@ def build_page(slug, title, desc, robots="index,follow", nav=True, service=None,
     parts = [
         head(title, desc, robots, schema_block(slug, service, crumbs, article),
              canon=f"{CANONICAL}/" if slug == "index" else f"{CANONICAL}/{slug}.html",
-             defer_tags=(slug.startswith("lp-") and not nav),
+             # 2026-12-04 John ("load tracking after page"): every page, not just lp-*. PSI mobile had
+             # patios/planting/walls/coldstream at 8.4-9.0s, LCP image starved by ~640KB of tags.
+             defer_tags=True,
              display_font=("a01-media" in body)),
         header(f"{slug}.html", nav=nav),
         body.rstrip(),
