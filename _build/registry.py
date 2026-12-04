@@ -223,6 +223,21 @@ PAGES = [
          title="Backyard Landscaping in Vernon: Build It in the Right Order | Creative Edge",
          desc="Grading, walls, cable, patio, planting, lawn. The order your backyard gets built in, and how to phase it without tearing anything up. Vernon BC."),
 
+    dict(slug="blog-choose-landscape-contractor-vernon", date="2027-01-04",
+         card=dict(img="img/ce-render-aerial-night.jpg", w=1600, h=900,
+                   alt="3D landscape design render of a lit yard seen from above at night",
+                   title="How to choose a landscape contractor in Vernon",
+                   excerpt="Three quotes, three numbers that are nowhere near each other. Six questions that tell you more than the price does."),
+         title="How to Choose a Landscape Contractor in Vernon | Creative Edge",
+         desc="Three quotes, three very different numbers. Six questions to ask any Vernon landscaping company before you sign, and how to compare quotes fairly."),
+    dict(slug="blog-cold-plunge-backyard-vernon", date="2027-01-11",
+         card=dict(img="img/ce-render-pool-dusk.jpg", w=1600, h=900,
+                   alt="3D landscape design render of a pool and sunken lounge at dusk",
+                   title="Can you put a cold plunge in your yard?",
+                   excerpt="Yes. The plunge is the easy part. Where it sits, and the walk to it in January, decide whether you use it."),
+         title="A Cold Plunge in Your Yard in Vernon BC | Creative Edge",
+         desc="Thinking about a cold plunge at home? Where it goes, what runs to it and how to plan it for an Okanagan winter. Authorized ImmerSpa installer, Vernon BC."),
+
     # ---- utility pages ---------------------------------------------------
     dict(slug="thank-you",
          title="Thanks, we have your details | Creative Edge Outdoor Living",
