@@ -165,6 +165,7 @@ SERVICE_LINKS = [
     ("landscape-lighting.html", "Landscape lighting"),
     ("planting.html",         "Planting"),
     ("landscaping-coldstream.html", "Coldstream landscaping"),
+    ("pools-kelowna.html",    "Kelowna pools"),
     ("design.html",           "Landscape design"),
     ("commercial.html",       "Commercial"),
 ]
@@ -250,6 +251,7 @@ CRUMB_PARENT = {
     "landscape-lighting": "services",
     "planting": "services",
     "landscaping-coldstream": "services",
+    "pools-kelowna": "pools",
     "blog-landscape-design-vernon": "blog",
     "blog-immerspa-pools-spas": "blog",
     "blog-spring-garden-refresh": "blog",
