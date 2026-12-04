@@ -438,13 +438,14 @@ src="https://www.facebook.com/tr?id=872232952291575&ev=PageView&noscript=1"/></n
 # generated page uses it, not just lp-*. The interaction triggers are deliberate:
 # Chrome stops recording LCP at the first user input, so an input-triggered load
 # cannot cost LCP, and it gets the libraries in sooner for an engaged visitor.
-# 2026-12-04 PM: after load the loader waits for the main content to be ON SCREEN
-# (a largest-contentful-paint entry: one painted after load, or an image already
-# painted) before injecting, capped at 1.5s. PSI showed patios/planting/coldstream
-# painting NOTHING until 2.4s: setTimeout(go,0) on load let the tag scripts' long
-# tasks run before the first frame, so Lighthouse's simulation counted them
-# against LCP (8.6-9.4s). Two animation frames was tried first and still lost the
-# race in 1 of 3 local runs. Browsers without LCP entries (Safari) use the cap.
+# 2026-12-04 PM: in browsers that report largest-contentful-paint, the loader waits
+# after load until the main content is ON SCREEN (an LCP entry painted after load,
+# or a big image, >=10% of the viewport, already painted), capped at 1s. PSI showed
+# patios/planting/coldstream painting NOTHING until 2.4s: setTimeout(go,0) on load
+# let the tag scripts' long tasks run before the first frame, so Lighthouse's
+# simulation counted them against LCP (8.6-9.4s). Two animation frames was tried
+# first and lost the race in 1 of 3 local runs. Browsers without LCP entries keep
+# the old on-load start, so they lose nothing (Codex 2026-12-04_143418 B2/S1).
 TRACKING_DEFERRED = """<script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
@@ -471,16 +472,18 @@ window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]
     window.addEventListener(e,go,{once:true,passive:true});
   });
   function later(){
-    var t0=performance.now(), t=setTimeout(go,1500), po;
+    var P=window.PerformanceObserver, t0=performance.now(), t, po;
+    if(!(P&&P.supportedEntryTypes&&P.supportedEntryTypes.indexOf('largest-contentful-paint')>-1)){setTimeout(go,0);return;}
     function soon(){ clearTimeout(t); if(po)po.disconnect(); setTimeout(go,0); }
+    t=setTimeout(go,1000);
     try{
-      po=new PerformanceObserver(function(l){
+      po=new P(function(l){
         l.getEntries().forEach(function(e){
-          if(e.startTime>=t0||(e.element&&e.element.tagName==='IMG')) soon();
+          if(e.startTime>=t0||(e.element&&e.element.tagName==='IMG'&&e.size>=0.1*innerWidth*innerHeight)) soon();
         });
       });
       po.observe({type:'largest-contentful-paint',buffered:true});
-    }catch(_){}
+    }catch(_){ soon(); }
   }
   if(document.readyState==='complete'){later();}
   else{window.addEventListener('load',later);}
