@@ -1,0 +1,209 @@
+<!-- DRAFT 2026-12-04 (service page, GSC 90d: 'landscape lighting vernon' 6 impr pos 18.5, 'landscape lighting
+     design' 7 pos 24, 'landscape lighting coldstream' 2 pos 1). Not live. Nothing ships without John's OK.
+     Copy uses only facts already published on this site (services.html, blog-landscape-lighting-plan-it-in.html,
+     design.html, the low voltage alt text on retaining-walls.html). -->
+<!-- [CONFIRM: Does CE add lighting to an existing, finished yard, or only as part of a design-build? Not claimed until confirmed.] -->
+<!-- [CONFIRM: Fixture brands / system CE installs (low voltage is the only spec published). Who does any line-voltage work (in house or a licensed electrician)?] -->
+<!-- [CONFIRM: A large real night photo of a lit yard. The best cleared lighting photos are 1024px; ce-wall-lighting-night is 345px.] -->
+<!-- ============ 1. HERO, A0.1 one-screen fold (H1, sub, pill, real-photo media, CTA that opens the form overlay on phones) ============ -->
+<section class="hero" id="top">
+  <div class="hero__bg"><img fetchpriority="high" src="img/ce-wall-tiers-dusk.jpg" sizes="100vw" alt="Two levels of block wall at dusk with lit water features, steps and a path light above a lawn"></div>
+  <div class="wrap">
+    <div class="hero__grid">
+      <div class="h-copy">
+        <h1>Landscape lighting in Vernon <span class="em">that gives you your evenings back</span></h1>
+        <p class="sub">After dark, the yard you paid for disappears. <b>Planned in with your design</b>, your lighting brings it back without cable stapled to a fence.</p>
+        <span class="eyebrow a01-pill"><span class="pip"></span> Design &amp; Build &middot; Vernon BC</span>
+        <div class="a01-media"><img src="img/ce-work-path-lighting.jpg" alt="Paver path edged with river rock and low landscape lighting running along a lawn" width="1024" height="683" loading="eager"><div class="a01-cap">Built by the crew that drew it</div></div>
+        <a href="#lead" class="cta-btn a01-cta" id="a01Cta" onclick="return a01OpenForm(event)">Book my free design consult &rarr;</a>
+      </div>
+
+      <div class="h-support">
+        <div class="htrust">
+          <span class="t"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V5z"/></svg> 20 years in outdoor living</span>
+          <span class="t"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg> Fully insured</span>
+          <span class="t"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21s-7-5.2-7-10a7 7 0 1114 0c0 4.8-7 10-7 10z"/><circle cx="12" cy="11" r="2.4"/></svg> Vernon based</span>
+        </div>
+      </div>
+
+      <div class="h-form">
+        <button type="button" class="a01-close" aria-label="Close" onclick="a01CloseForm()">&times;</button>
+        <form class="form-card" id="lead" method="POST" action="#" novalidate>
+          <div class="fc-h">Book your free design consult</div>
+          <div class="fc-s">Takes 20 seconds. We call you back the same working day.</div>
+          <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="fc-prog"><i class="on" id="pg1"></i><i id="pg2"></i></div>
+
+          <div class="fc-step on" id="step1">
+            <div class="fc-q">What are you looking to build?</div>
+            <select name="reason" required>
+              <option value="" disabled selected>Choose one…</option>
+              <option>Full backyard redo</option>
+              <option>Pool and deck</option>
+              <option>Retaining walls and hardscape</option>
+              <option>Outdoor living space (kitchen, firepit, lighting)</option>
+              <option>Landscape package for a new build</option>
+              <option>Not sure yet, I want ideas</option>
+            </select>
+
+            <div class="fc-q">How soon do you want it done?</div>
+            <select name="timeframe">
+              <option value="" disabled selected>Choose one…</option>
+              <option>As soon as possible</option>
+              <option>In the next month</option>
+              <option>This season</option>
+      <option>Next season</option>
+            </select>
+
+            <div class="fc-q">Where's the property?</div>
+            <select name="town" required>
+              <option value="" disabled selected>Choose your town…</option>
+              <option>Vernon</option>
+              <option>Coldstream</option>
+              <option>Lavington</option>
+              <option>Armstrong</option>
+              <option>Enderby</option>
+              <option>Lumby</option>
+              <option>Salmon Arm</option>
+              <option>Sicamous</option>
+              <option>Kamloops</option>
+              <option>Kelowna</option>
+              <option>Penticton</option>
+              <option>Other / nearby</option>
+            </select>
+
+            <button class="fc-btn" type="button" id="fcNext">Continue</button>
+            <div class="fc-err" id="fcErr">Pick an option for each question to continue.</div>
+            <div class="fc-micro">20 years in outdoor living · Fully insured
+              <span style="display:block;margin-top:8px;opacity:.85;font-size:.92em;line-height:1.5">By submitting you agree to receive calls, texts and emails from Creative Edge Outdoor Living about your project. Message and data rates may apply. Reply STOP to opt out.</span>
+            </div>
+          </div>
+
+          <div class="fc-step" id="step2">
+            <button type="button" class="fc-back" id="fcBack">&larr; Back</button>
+            <div class="fc-q" style="margin-top:0">Last step, who should we call?</div>
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+            <label for="email">Email</label>
+            <div class="fc-hint">So we can send your design and budget in writing.</div>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required>
+    <label for="address">Property address</label>
+    <div class="fc-hint">So we can look at the site before we call.</div>
+    <input id="address" name="address" type="text" autocomplete="street-address" required>
+            <button class="fc-btn" type="submit">Book my free design consult</button>
+            <div class="fc-micro">20 years in outdoor living · Fully insured
+              <span style="display:block;margin-top:8px;opacity:.85;font-size:.92em;line-height:1.5">By submitting you agree to receive calls, texts and emails from Creative Edge Outdoor Living about your project. Message and data rates may apply. Reply STOP to opt out.</span>
+            </div>
+          </div>
+        </form>
+
+        <div class="form-card fc-done" id="done" style="margin-top:0">
+          <div class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <div class="fc-h">Got it, thank you.</div>
+          <p style="color:var(--muted);margin-top:8px;font-size:14.5px">We'll call you back to book your free design consult. Want to talk now? Call <a href="tel:+12508126112" style="color:var(--brand-2);font-weight:700">(250) 812 6112</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. PROBLEM ============ -->
+<section class="band">
+  <div class="wrap">
+    <p class="kicker">Why lighting gets left out</p>
+    <h2>Your lighting is the thing <span class="em">most often left to the end</span>.</h2>
+    <p class="lede">By the time anyone thinks about it, your planting is in, your patio is down and your walls are up. The only place left to run cable is along the top of your fence. And once the sun drops behind the hill, you stop using the space.</p>
+    <div class="pains">
+      <div class="pain"><span class="pi">!</span> The stone, trees and water you paid for vanish the minute the sun goes down.</div>
+      <div class="pain"><span class="pi">!</span> Your steps down to the lawn are a guess after dark.</div>
+      <div class="pain"><span class="pi">!</span> One bright light by the back door floods your whole yard, and your neighbours' too.</div>
+      <div class="pain"><span class="pi">!</span> Adding cable later means lifting a finished patio or digging up a planted bed.</div>
+    </div>
+    <div class="callout"><b>Your lighting gets drawn with the rest of your yard.</b> The cable goes in while your beds are open, before your planting and patio close everything up. And you get called back the same working day, because the one line people around here use about getting a backyard built is: never get a call back.</div>
+  </div>
+</section>
+
+<!-- ============ 3. THREE PASSES ============ -->
+<section class="band band--alt">
+  <div class="wrap">
+    <p class="kicker">Three passes</p>
+    <h2>Your yard gets lit in <span class="em">three passes</span>, each with its own job.</h2>
+    <p class="lede">Your lighting plan gets drawn on your design, before anything is dug. Each pass answers one question.</p>
+    <div class="svcs">
+      <div class="svc"><div class="t">Pass one: your features</div><p>The trees, stone and water you already paid for. A lit wall or water feature becomes the thing you look at from your kitchen window.</p></div>
+      <div class="svc"><div class="t">Pass two: the way back</div><p>Your steps, your levels and the walk back to the door. Low path lights along the bed edge do that job without lighting up the whole street.</p></div>
+      <div class="svc"><div class="t">Pass three: where you sit</div><p>Your patio, your kitchen, your fire. Lit so you can actually use the space on a warm evening, not so it glares at you.</p></div>
+    </div>
+    <p class="lede" style="margin-top:22px">Want the long version first? Read <a class="go" href="blog-landscape-lighting-plan-it-in.html">plan your lighting in, don't staple it on</a>.</p>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="band">
+  <div class="wrap">
+    <p class="kicker">How it works</p>
+    <h2>From first call to your first evening outside.</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h4>You tell us what you're picturing</h4><p>Fill in the form or call. You get called back the same working day.</p></div>
+      <div class="step"><div class="n">2</div><h4>Your property gets walked, free</h4><p>You show us where you sit, the steps you use after dark and what you look at from inside.</p></div>
+      <div class="step"><div class="n">3</div><h4>Drawn with your whole yard</h4><p>Your lighting sits on the same 2D or 3D plan as your patio, walls and planting, with the cost to build it attached.</p></div>
+      <div class="step"><div class="n">4</div><h4>Wired before it's closed up</h4><p>The cable goes in while your ground is open. Then the people who drew it build it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROOF ============ -->
+<section class="band band--alt">
+  <div class="wrap">
+    <p class="kicker">Lit, not stapled on</p>
+    <h2>What your yard looks like <span class="em">after dark</span>.</h2>
+    <div class="gal gal--built">
+      <figure class="w2"><img src="img/ce-work-backyard-dusk.jpg" width="1024" height="683" loading="lazy" alt="Completed backyard at dusk with a block retaining wall, lit planting beds, lawn and a paver path"><figcaption>Lit beds, wall and path at dusk</figcaption></figure>
+      <figure><img src="img/ce-work-front-dusk.jpg" width="1024" height="683" loading="lazy" alt="Front of a home at dusk with planted beds, river rock and a lit firepit"><figcaption>Front yard and firepit, lit for the evening</figcaption></figure>
+      <figure><img src="img/ce-work-entry-water.jpg" width="1024" height="683" loading="lazy" alt="Entry with a stone water feature spilling into river rock, lit at dusk"><figcaption>Water feature lit at the entry</figcaption></figure>
+    </div>
+    <p class="lede" style="margin-top:22px">Lighting planned with walls and water? See <a class="go" href="retaining-walls.html">retaining walls</a> and <a class="go" href="outdoor-living.html">outdoor living spaces</a>, or browse <a class="go" href="our-work.html">finished projects</a>.</p>
+  </div>
+</section>
+
+<!-- ============ OFFER + DISQUALIFIER ============ -->
+<section class="band">
+  <div class="wrap">
+    <div class="offer">
+      <p class="kicker" style="text-align:center">The offer</p>
+      <h2>A free design consult, and <span class="em">a plan for after dark</span>.</h2>
+      <p class="lede" style="margin:16px auto 0">You get your property walked, a straight answer on what's worth lighting and what isn't, and your lighting planned into your design. No charge, no obligation.</p>
+      <p class="warn">The honest part: you won't get the cheapest quote from us, and wiring it in while your ground is open is a big part of why. If you want a box of solar stakes pushed into your lawn by Saturday, we're not your crew, and you'd be paying for planning you don't need. If you want your walls, water and patio lit like they belong there, wired in while your yard is open, that's the job.</p>
+      <div style="margin-top:24px"><a class="cta-btn" href="#lead" onclick="var f=document.querySelector('form.form-card');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});}">Book my free design consult
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="band band--alt">
+  <div class="wrap">
+    <p class="kicker">Common questions</p>
+    <h2>Landscape lighting, answered.</h2>
+    <div class="faq">
+      <details><summary>When should my lighting be planned?</summary><p>At the design stage, before your planting and patio go in. That way your cable runs where it needs to while the ground is open, instead of along a fence afterwards.</p></details>
+      <details><summary>What should I light?</summary><p>Three things: the features you want to look at, the way back to the door, and where you sit. Anything past that usually just adds glare.</p></details>
+      <details><summary>Do you design it and build it?</summary><p>Both. Your lighting is drawn with your patio, walls and planting and installed by the same crew, so you're never stuck between two companies blaming each other.</p></details>
+      <details><summary>Can I get an idea of cost before I commit to anything?</summary><p>Yes. The design consult is free, and your design comes with the cost to build it attached, so you know what your yard costs before anyone digs. Site access, drainage, rock and material choices can move the budget, and you hear which ones apply to your yard at the consult.</p></details>
+      <details><summary>Which towns do you cover?</summary><p>Vernon and the North Okanagan. Coldstream, Lavington, Armstrong, Enderby, Lumby, and up to Salmon Arm and Sicamous. Projects in Kamloops, Kelowna and Penticton get taken on too. Pick your town on the form and you'll hear straight away whether your property is in range.</p></details>
+      <details><summary>Are you insured?</summary><p>Yes, fully insured. You can get a copy of the certificate of insurance before any work starts.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="band final">
+  <div class="wrap">
+    <h2>Tell us how you use your yard after dark.</h2>
+    <p class="lede" style="margin:16px auto 26px">You'll see what's worth lighting, and you'll get it planned in.</p>
+    <a class="cta-btn" href="#lead" onclick="var f=document.querySelector('form.form-card');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});}">Book my free design consult
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>

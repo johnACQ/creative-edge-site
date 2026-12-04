@@ -1,0 +1,209 @@
+<!-- DRAFT 2026-12-04 (service page, GSC 90d: 'front yard landscaping vernon' 17 impr pos 32, 'garden design
+     vernon' 4 pos 21). Not live. Nothing ships without John's OK. Copy uses only facts already published on this
+     site (services.html Softscaping + Maintenance, index.html, about.html, design.html). -->
+<!-- [CONFIRM: Lawn: does CE lay sod or seed, and install irrigation? Neither is claimed until confirmed.] -->
+<!-- [CONFIRM: Does CE plant around an existing patio/wall (planting-only jobs), or only inside a design-build?] -->
+<!-- [CONFIRM: A large real photo of established planting. The best cleared planting photos are 1024px or renders.] -->
+<!-- ============ 1. HERO, A0.1 one-screen fold (H1, sub, pill, real-photo media, CTA that opens the form overlay on phones) ============ -->
+<section class="hero" id="top">
+  <div class="hero__bg"><img fetchpriority="high" src="img/ce-render-terraces.jpg" sizes="100vw" alt="Terraced retaining walls with established planting beds seen from above"></div>
+  <div class="wrap">
+    <div class="hero__grid">
+      <div class="h-copy">
+        <h1>Planting in Vernon <span class="em">that still looks good in August</span></h1>
+        <p class="sub">The real test of your yard is <b>the third week of August with watering restrictions on</b>. Your plants get picked to pass it.</p>
+        <span class="eyebrow a01-pill"><span class="pip"></span> Design &amp; Build &middot; Vernon BC</span>
+        <div class="a01-media"><img src="img/ce-putting-green.jpg" alt="Backyard putting green set into paver paths and planting" width="484" height="484" loading="eager"><div class="a01-cap">Built by the crew that drew it</div></div>
+        <a href="#lead" class="cta-btn a01-cta" id="a01Cta" onclick="return a01OpenForm(event)">Book my free design consult &rarr;</a>
+      </div>
+
+      <div class="h-support">
+        <div class="htrust">
+          <span class="t"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V5z"/></svg> 20 years in outdoor living</span>
+          <span class="t"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg> Fully insured</span>
+          <span class="t"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21s-7-5.2-7-10a7 7 0 1114 0c0 4.8-7 10-7 10z"/><circle cx="12" cy="11" r="2.4"/></svg> Vernon based</span>
+        </div>
+      </div>
+
+      <div class="h-form">
+        <button type="button" class="a01-close" aria-label="Close" onclick="a01CloseForm()">&times;</button>
+        <form class="form-card" id="lead" method="POST" action="#" novalidate>
+          <div class="fc-h">Book your free design consult</div>
+          <div class="fc-s">Takes 20 seconds. We call you back the same working day.</div>
+          <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="fc-prog"><i class="on" id="pg1"></i><i id="pg2"></i></div>
+
+          <div class="fc-step on" id="step1">
+            <div class="fc-q">What are you looking to build?</div>
+            <select name="reason" required>
+              <option value="" disabled selected>Choose one…</option>
+              <option>Full backyard redo</option>
+              <option>Pool and deck</option>
+              <option>Retaining walls and hardscape</option>
+              <option>Outdoor living space (kitchen, firepit, lighting)</option>
+              <option>Landscape package for a new build</option>
+              <option>Not sure yet, I want ideas</option>
+            </select>
+
+            <div class="fc-q">How soon do you want it done?</div>
+            <select name="timeframe">
+              <option value="" disabled selected>Choose one…</option>
+              <option>As soon as possible</option>
+              <option>In the next month</option>
+              <option>This season</option>
+      <option>Next season</option>
+            </select>
+
+            <div class="fc-q">Where's the property?</div>
+            <select name="town" required>
+              <option value="" disabled selected>Choose your town…</option>
+              <option>Vernon</option>
+              <option>Coldstream</option>
+              <option>Lavington</option>
+              <option>Armstrong</option>
+              <option>Enderby</option>
+              <option>Lumby</option>
+              <option>Salmon Arm</option>
+              <option>Sicamous</option>
+              <option>Kamloops</option>
+              <option>Kelowna</option>
+              <option>Penticton</option>
+              <option>Other / nearby</option>
+            </select>
+
+            <button class="fc-btn" type="button" id="fcNext">Continue</button>
+            <div class="fc-err" id="fcErr">Pick an option for each question to continue.</div>
+            <div class="fc-micro">20 years in outdoor living · Fully insured
+              <span style="display:block;margin-top:8px;opacity:.85;font-size:.92em;line-height:1.5">By submitting you agree to receive calls, texts and emails from Creative Edge Outdoor Living about your project. Message and data rates may apply. Reply STOP to opt out.</span>
+            </div>
+          </div>
+
+          <div class="fc-step" id="step2">
+            <button type="button" class="fc-back" id="fcBack">&larr; Back</button>
+            <div class="fc-q" style="margin-top:0">Last step, who should we call?</div>
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+            <label for="email">Email</label>
+            <div class="fc-hint">So we can send your design and budget in writing.</div>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required>
+    <label for="address">Property address</label>
+    <div class="fc-hint">So we can look at the site before we call.</div>
+    <input id="address" name="address" type="text" autocomplete="street-address" required>
+            <button class="fc-btn" type="submit">Book my free design consult</button>
+            <div class="fc-micro">20 years in outdoor living · Fully insured
+              <span style="display:block;margin-top:8px;opacity:.85;font-size:.92em;line-height:1.5">By submitting you agree to receive calls, texts and emails from Creative Edge Outdoor Living about your project. Message and data rates may apply. Reply STOP to opt out.</span>
+            </div>
+          </div>
+        </form>
+
+        <div class="form-card fc-done" id="done" style="margin-top:0">
+          <div class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <div class="fc-h">Got it, thank you.</div>
+          <p style="color:var(--muted);margin-top:8px;font-size:14.5px">We'll call you back to book your free design consult. Want to talk now? Call <a href="tel:+12508126112" style="color:var(--brand-2);font-weight:700">(250) 812 6112</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. PROBLEM ============ -->
+<section class="band">
+  <div class="wrap">
+    <p class="kicker">Why planting fails here</p>
+    <h2>Most planting looks great in June and <span class="em">tired by August</span>.</h2>
+    <p class="lede">Plants get picked for how they look in the pot, then put wherever there's a gap. Around here, your sun, your slope and your water decide what survives, and none of that is on the label.</p>
+    <div class="pains">
+      <div class="pain"><span class="pi">!</span> Your shade plants sit in full sun from three in the afternoon.</div>
+      <div class="pain"><span class="pi">!</span> Half your beds need water you're not allowed to give them in August.</div>
+      <div class="pain"><span class="pi">!</span> The shrubs that looked right in year one are blocking your window by year five.</div>
+      <div class="pain"><span class="pi">!</span> Your beds went in after the patio, so they never quite line up with it.</div>
+    </div>
+    <div class="callout"><b>Your plants get chosen for your site, your sun and the water they'll actually get.</b> Then they're drawn into your whole yard with your patio, walls and lighting, so it all reads as one space. And you get called back the same working day, because the one line people around here use about getting a backyard built is: never get a call back.</div>
+  </div>
+</section>
+
+<!-- ============ 3. THE AUGUST TEST ============ -->
+<section class="band band--alt">
+  <div class="wrap">
+    <p class="kicker">The August test</p>
+    <h2>Every plant on your plan has to pass <span class="em">the August test</span>.</h2>
+    <p class="lede">Four questions decide what goes where, before anything goes in your ground.</p>
+    <div class="svcs">
+      <div class="svc"><div class="t">Your sun</div><p>Where the light actually falls on your lot through the day, not where it looks like it falls at ten in the morning.</p></div>
+      <div class="svc"><div class="t">Your water</div><p>What each bed will really get once restrictions are on. Drought-tolerant selections go where they make sense.</p></div>
+      <div class="svc"><div class="t">Your space</div><p>How big each plant gets, which hard edges it softens, and what you want to see from your windows and your patio.</p></div>
+      <div class="svc"><div class="t">Your upkeep</div><p>How much time you want to spend on it. If you'd rather not, maintenance is there once it's in, to keep it the way it was drawn.</p></div>
+    </div>
+    <p class="lede" style="margin-top:22px">Planning a refresh? Read <a class="go" href="blog-spring-garden-refresh.html">5 spring garden ideas for your Okanagan home</a>.</p>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="band">
+  <div class="wrap">
+    <p class="kicker">How it works</p>
+    <h2>From first call to your planted yard.</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h4>You tell us what you're picturing</h4><p>Fill in the form or call. You get called back the same working day.</p></div>
+      <div class="step"><div class="n">2</div><h4>Your property gets walked, free</h4><p>You show us where your sun sits, where your water runs and what you look at from inside.</p></div>
+      <div class="step"><div class="n">3</div><h4>Drawn with your whole yard</h4><p>Your trees, shrubs, beds and lawn sit on the same 2D or 3D plan as your patio, walls and lighting, with the cost to build it attached.</p></div>
+      <div class="step"><div class="n">4</div><h4>Planted, then looked after</h4><p>The people who drew it plant it. Maintenance is there if you want your yard kept the way it was drawn.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROOF ============ -->
+<section class="band band--alt">
+  <div class="wrap">
+    <p class="kicker">Drawn first, then planted</p>
+    <h2>Planting that belongs to <span class="em">your whole yard</span>.</h2>
+    <div class="gal gal--built">
+      <figure class="w2"><img src="img/ce-render-putting-green.jpg" width="1600" height="900" loading="lazy" alt="Backyard putting green edged with boulders, planting beds and a stone path"><figcaption>Design render: planting beds around a putting green</figcaption></figure>
+      <figure><img src="img/ce-work-front-dusk.jpg" width="1024" height="683" loading="lazy" alt="Front of a home at dusk with planted beds, river rock and a lit firepit"><figcaption>Planted front beds and river rock</figcaption></figure>
+      <figure><img src="img/ce-work-backyard-dusk.jpg" width="1024" height="683" loading="lazy" alt="Completed backyard at dusk with a block retaining wall, lit planting beds, lawn and a paver path"><figcaption>Beds, lawn and wall, lit at dusk</figcaption></figure>
+    </div>
+    <p class="lede" style="margin-top:22px">See how planting ties into <a class="go" href="design.html">landscape design packages</a>, or browse <a class="go" href="our-work.html">finished projects</a>.</p>
+  </div>
+</section>
+
+<!-- ============ OFFER + DISQUALIFIER ============ -->
+<section class="band">
+  <div class="wrap">
+    <div class="offer">
+      <p class="kicker" style="text-align:center">The offer</p>
+      <h2>A free design consult, and <span class="em">plants picked for your yard</span>.</h2>
+      <p class="lede" style="margin:16px auto 0">You get your property walked, your sun and drainage looked at, and a straight answer on what will actually grow where. No charge, no obligation.</p>
+      <p class="warn">The honest part: you won't get a mow-and-blow contract or the cheapest number on the street from us. If you want a few flats from the garden centre dropped into the gaps, we're not your crew, and you'd be paying for design work you don't need. If you want planting that still looks right in year five, designed with the rest of your yard, that's the job.</p>
+      <div style="margin-top:24px"><a class="cta-btn" href="#lead" onclick="var f=document.querySelector('form.form-card');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});}">Book my free design consult
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="band band--alt">
+  <div class="wrap">
+    <p class="kicker">Common questions</p>
+    <h2>Planting and softscape, answered.</h2>
+    <div class="faq">
+      <details><summary>Do you use drought-tolerant plants?</summary><p>Where they make sense, yes. The real test of an Okanagan yard is what it looks like in the third week of August with watering restrictions on, so that's what your plants get picked for.</p></details>
+      <details><summary>Can you look after it once it's in?</summary><p>Yes. Maintenance keeps your lawn, plants and trees healthy and heads off overgrowth and disease before it turns into a replant. Because the same crew designed it, they already know why every plant is where it is.</p></details>
+      <details><summary>Do you design it and build it?</summary><p>Both. Your planting is drawn with your patio, walls and lighting and put in by the same crew, so you're never stuck between two companies blaming each other.</p></details>
+      <details><summary>Can I get an idea of cost before I commit to anything?</summary><p>Yes. The design consult is free, and your design comes with the cost to build it attached, so you know what your yard costs before anyone digs. Site access, drainage, rock and material choices can move the budget, and you hear which ones apply to your yard at the consult.</p></details>
+      <details><summary>Which towns do you cover?</summary><p>Vernon and the North Okanagan. Coldstream, Lavington, Armstrong, Enderby, Lumby, and up to Salmon Arm and Sicamous. Projects in Kamloops, Kelowna and Penticton get taken on too. Pick your town on the form and you'll hear straight away whether your property is in range.</p></details>
+      <details><summary>Are you insured?</summary><p>Yes, fully insured. You can get a copy of the certificate of insurance before any work starts.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="band final">
+  <div class="wrap">
+    <h2>Tell us what your yard looks like in August.</h2>
+    <p class="lede" style="margin:16px auto 26px">You'll see what will grow where, and you'll get a number you can plan around.</p>
+    <a class="cta-btn" href="#lead" onclick="var f=document.querySelector('form.form-card');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});}">Book my free design consult
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>

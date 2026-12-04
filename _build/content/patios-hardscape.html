@@ -1,19 +1,18 @@
-<!-- DRAFT 2026-11-28 (fleet SEO audit fix pack). Not live. Nothing ships without John's OK.
-     Copy uses only facts already published elsewhere on this site. Open questions below are
-     HTML comments, which build.py strips, so none of them can reach the served page. -->
+<!-- DRAFT 2026-12-04 (rewrite of the 2026-11-28 fix-pack draft after Halo NEEDS WORK: named mechanism
+     'base, water, layout' added, prospect pronouns raised, kitchen-only 'built-in kits' line removed from the
+     cost FAQ). Not live. Nothing ships without John's OK. Copy uses only facts already published on this site. -->
 <!-- [CONFIRM: Materials CE actually lays: pavers, natural flagstone, concrete, porcelain? The page only names pavers and flagstone because both appear in CE's own photos and renders.] -->
 <!-- [CONFIRM: Does CE build timber or composite decks? design.html lists 'decking' in the hardscape plan; confirm before 'decks' goes on this page.] -->
 <!-- [CONFIRM: Base depth / compaction method CE uses, if Blaine wants it published (a real differentiator, currently not stated).] -->
-<!-- [CONFIRM: Permission to name the 2-year limited warranty (intake 2026-07-29).] -->
-<!-- [CONFIRM: every cleared CE patio photo is 620-901px. Send larger finished patio photos.] -->
+<!-- [CONFIRM: every cleared CE patio photo is 620-1024px. Send larger finished patio photos.] -->
 <!-- ============ 1. HERO, A0.1 one-screen fold (H1, sub, pill, real-photo media, CTA that opens the form overlay on phones) ============ -->
 <section class="hero" id="top">
-  <div class="hero__bg"><img fetchpriority="high" src="img/ce-outdoor-living-dusk.jpg" sizes="100vw" alt="Covered outdoor living area lit at dusk above a paver terrace"></div>
+  <div class="hero__bg"><img fetchpriority="high" src="img/ce-work-backyard-dusk.jpg" srcset="img/ce-work-backyard-dusk-800.jpg 800w, img/ce-work-backyard-dusk.jpg 1024w" sizes="100vw" alt="Completed backyard at dusk with a block retaining wall, lit planting beds, lawn and a paver path"></div>
   <div class="wrap">
     <div class="hero__grid">
       <div class="h-copy">
-        <h1>Patios and hardscape in Vernon <span class="em">built to stay flat</span></h1>
-        <p class="sub">Your patio looks good the week it goes in. <b>The base decides how it looks in year five</b>, so that gets built first.</p>
+        <h1>Patios in Vernon <span class="em">that stay flat</span></h1>
+        <p class="sub">Your patio looks good the week it goes in. <b>What's under it decides year five</b>, so your base, your water and your layout get decided first.</p>
         <span class="eyebrow a01-pill"><span class="pip"></span> Design &amp; Build &middot; Vernon BC</span>
         <div class="a01-media"><img src="img/ce-pool-paver-deck.jpg" alt="Freeform pool set into a large paver deck built by Creative Edge" width="620" height="619" loading="eager"><div class="a01-cap">Built by the crew that drew it</div></div>
         <a href="#lead" class="cta-btn a01-cta" id="a01Cta" onclick="return a01OpenForm(event)">Book my free design consult &rarr;</a>
@@ -39,10 +38,11 @@
             <div class="fc-q">What are you looking to build?</div>
             <select name="reason" required>
               <option value="" disabled selected>Choose one…</option>
-              <option>A new retaining wall</option>
-              <option>Replacing a wall that's failing</option>
               <option>Patio, paths or hardscape</option>
               <option>Full backyard with walls and levels</option>
+              <option>Retaining walls and hardscape</option>
+              <option>Pool and deck</option>
+              <option>Full backyard redo</option>
               <option>Not sure yet, I want ideas</option>
             </select>
 
@@ -113,95 +113,108 @@
 <section class="band">
   <div class="wrap">
     <p class="kicker">Why patios go wrong</p>
-    <h2>The part that decides how a patio ages is <span class="em">under the stone</span>.</h2>
-    <p class="lede">Stone and pavers are what you pick. What keeps them flat is the base under them and where the water goes when it rains, and that's where a rushed job saves its time.</p>
+    <h2>The part that decides how your patio ages is <span class="em">under the stone</span>.</h2>
+    <p class="lede">You pick the stone. What keeps it flat is the base under it and where your rain goes, and that's exactly where a rushed job saves its time.</p>
     <div class="pains">
-      <div class="pain"><span class="pi">!</span> A low spot shows up after the first winter and holds a puddle every time it rains.</div>
-      <div class="pain"><span class="pi">!</span> Water runs toward the house instead of away from it.</div>
-      <div class="pain"><span class="pi">!</span> It's big enough for a table, but not for the chairs pulled out around it.</div>
-      <div class="pain"><span class="pi">!</span> The steps down to the lawn were an afterthought, and you can tell.</div>
+      <div class="pain"><span class="pi">!</span> A low spot shows up after your first winter and holds a puddle every time it rains.</div>
+      <div class="pain"><span class="pi">!</span> Your water runs toward the house instead of away from it.</div>
+      <div class="pain"><span class="pi">!</span> It's big enough for your table, but not for the chairs pulled out around it.</div>
+      <div class="pain"><span class="pi">!</span> Your steps down to the lawn were an afterthought, and you can tell.</div>
     </div>
-    <div class="callout"><b>Your patio gets built from the base up, with the water planned for.</b> Then your paths and steps get laid out with the rest of your yard, so the levels work with your lot instead of fighting it. And you get called back the same working day, because the one line people around here use about getting a backyard built is: never get a call back.</div>
+    <div class="callout"><b>Your patio gets built from the base up, with your water planned for.</b> Your paths and steps get laid out with the rest of your yard, so your levels work with your lot instead of fighting it. And you get called back the same working day, because the one line people around here use about getting a backyard built is: never get a call back.</div>
   </div>
 </section>
 
-<!-- ============ 3. WHAT WE BUILD ============ -->
+<!-- ============ 3. BASE, WATER, LAYOUT ============ -->
 <section class="band band--alt">
   <div class="wrap">
-    <p class="kicker">What you can build</p>
-    <h2>The hard surfaces <span class="em">the rest of the yard sits on</span>.</h2>
+    <p class="kicker">Base, water, layout</p>
+    <h2>Three things get decided <span class="em">before your first paver goes down</span>.</h2>
+    <p class="lede">Your patio gets drawn in this order. Skip one and your patio tells you about it after the first winter.</p>
     <div class="svcs">
-      <div class="svc"><div class="t">Patios</div><p>Sized for how you actually use them: the table with the chairs pulled out, the lounge, the fire pit and the walk between them.</p></div>
-      <div class="svc"><div class="t">Paths and walkways</div><p>Paver paths and stone walkways that take you where you actually walk, with lighting planned along the edge.</p></div>
-      <div class="svc"><div class="t">Steps and levels</div><p>Most lots around Vernon have some slope. Steps, landings and levels get decided together so each part of the yard is somewhere you can use.</p></div>
-      <div class="svc"><div class="t">Pool decks</div><p>The deck around a pool is the patio you use most. It gets designed with the pool, not added after it. <a class="go" href="pools.html">Pools &rarr;</a></p></div>
+      <div class="svc"><div class="t">1. Your base</div><p>What goes under your stone gets set for your soil and your slope. Once your patio is down you can't see it, which is exactly why it's the part a cheap quote trims.</p></div>
+      <div class="svc"><div class="t">2. Your water</div><p>The North Okanagan freezes, thaws and then sends water down the slope. Where yours goes gets drawn with your levels, so it runs away from your house, not under your patio.</p></div>
+      <div class="svc"><div class="t">3. Your layout</div><p>Sized for how you actually use it: your table with the chairs pulled out, the lounge, the fire pit and the walk between them. Your steps and levels get decided with it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. WHAT YOU CAN BUILD ============ -->
+<section class="band">
+  <div class="wrap">
+    <p class="kicker">What you can build</p>
+    <h2>The hard surfaces <span class="em">the rest of your yard sits on</span>.</h2>
+    <div class="svcs">
+      <div class="svc"><div class="t">Patios</div><p>Your dining patio, your lounge or the space around your fire pit, sized for the furniture and the people, not just the footprint.</p></div>
+      <div class="svc"><div class="t">Paths and walkways</div><p>Paver paths and stone walkways that go where you actually walk, with lighting planned along the edge.</p></div>
+      <div class="svc"><div class="t">Steps and levels</div><p>Most lots around Vernon have some slope. Your steps, landings and levels get decided together so each part of your yard is somewhere you can use.</p></div>
+      <div class="svc"><div class="t">Pool decks</div><p>The deck around your pool is the patio you use most. It gets designed with your pool, not added after it. <a class="go" href="pools.html">Pools &rarr;</a></p></div>
     </div>
     <p class="lede" style="margin-top:22px">Need to hold back a slope first? That's a <a class="go" href="retaining-walls.html">retaining wall</a> job, built by the same crew. Working with a steep lot? Read <a class="go" href="blog-building-on-a-slope-north-okanagan.html">building on a slope in the North Okanagan</a>.</p>
   </div>
 </section>
 
-<!-- ============ 4. HOW IT WORKS ============ -->
-<section class="band">
+<!-- ============ HOW IT WORKS ============ -->
+<section class="band band--alt">
   <div class="wrap">
     <p class="kicker">How it works</p>
-    <h2>From first call to finished yard, one crew.</h2>
+    <h2>From first call to your finished patio.</h2>
     <div class="steps">
-      <div class="step"><div class="n">1</div><h4>You tell us what you're picturing</h4><p>Fill in the form or call. We get back to you the same working day.</p></div>
-      <div class="step"><div class="n">2</div><h4>We walk your property, free</h4><p>You show us the slope, where water runs, how your doors open onto the yard and how machines get in.</p></div>
-      <div class="step"><div class="n">3</div><h4>A real budget number</h4><p>We cost from built-in kits, so you get a genuine budget range in minutes rather than weeks. It's a budget, not a final quote.</p></div>
-      <div class="step"><div class="n">4</div><h4>Drawn, then built</h4><p>You see your paved areas, paths, steps and levels in 2D and 3D first, then the people who drew them build them.</p></div>
+      <div class="step"><div class="n">1</div><h4>You tell us what you're picturing</h4><p>Fill in the form or call. You get called back the same working day.</p></div>
+      <div class="step"><div class="n">2</div><h4>Your property gets walked, free</h4><p>You show us your slope, where your water runs, how your doors open onto the yard and how machines get in.</p></div>
+      <div class="step"><div class="n">3</div><h4>Your price, attached to the drawing</h4><p>Your design comes with the cost to build it attached, so you know what your patio costs before anyone digs.</p></div>
+      <div class="step"><div class="n">4</div><h4>Drawn, then built</h4><p>You see your patio, paths, steps and levels in 2D and 3D first. Then the people who drew them build them.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ============ 5. PROOF ============ -->
-<section class="band band--alt">
+<!-- ============ PROOF ============ -->
+<section class="band">
   <div class="wrap">
     <p class="kicker">Finished work</p>
     <h2>What it looks like <span class="em">when it's done</span>.</h2>
     <div class="gal gal--built">
-      <!-- Photos: ONLY CE's own brochure photos ("Presentation Folder.pdf", cleared, see
-           outdoor-living.html 4b). The Brown Residence render was REMOVED 2026-11-28 (Codex R1:
-           Rae Brown / Hideaway property, DO_NOT_USE, loop L2934). -->
       <figure class="w2"><img src="img/ce-water-feature.jpg" width="901" height="901" loading="lazy" alt="Dark reflecting pool with a sheer descent water feature and paver surround"><figcaption>Paver surround and water feature</figcaption></figure>
       <figure><img src="img/ce-pool-retaining-wall.jpg" width="619" height="620" loading="lazy" alt="Block retaining wall with steps down to a lawn beside a pool"><figcaption>Steps and levels down to the lawn</figcaption></figure>
       <figure><img src="img/ce-outdoor-living-dusk.jpg" width="620" height="617" loading="lazy" alt="Covered outdoor living area lit at dusk above a paver terrace"><figcaption>Paver terrace, lit for the evening</figcaption></figure>
       <figure><img src="img/ce-outdoor-kitchen.jpg" width="484" height="484" loading="lazy" alt="Built in outdoor kitchen with stone counter and paver patio"><figcaption>Paver patio around an outdoor kitchen</figcaption></figure>
     </div>
+    <p class="lede" style="margin-top:22px">Planning a kitchen or fire pit on your patio? See <a class="go" href="outdoor-living.html">outdoor living spaces</a>, or browse <a class="go" href="our-work.html">finished projects</a>.</p>
   </div>
 </section>
 
-<!-- ============ 6. OFFER + DISQUALIFIER ============ -->
-<section class="band">
+<!-- ============ OFFER + DISQUALIFIER ============ -->
+<section class="band band--alt">
   <div class="wrap">
     <div class="offer">
       <p class="kicker" style="text-align:center">The offer</p>
-      <h2>A free design consult, and a real number <span class="em">while we're standing in your yard</span>.</h2>
-      <p class="lede" style="margin:16px auto 0">You get your property walked, your levels and drainage looked at, and a budget range you can plan around. No charge, no obligation.</p>
-      <p class="warn">The honest part: we won't be the cheapest quote you get, and the base is a big part of why. If someone has quoted you a lot less, ask them how deep they're digging and where the water goes. If price is the only thing that matters here, we're probably not your crew. If you want a patio that's still flat in year five, built by the people who drew it, that's the job.</p>
+      <h2>A free design consult, and <span class="em">your levels looked at properly</span>.</h2>
+      <p class="lede" style="margin:16px auto 0">You get your property walked, your slope and drainage looked at, and a straight answer on what your patio needs under it. No charge, no obligation.</p>
+      <p class="warn">The honest part: you won't get the cheapest quote from us, and the base is a big part of why. If someone has quoted you a lot less, ask them how deep they're digging and where your water goes. If price is the only thing that matters here, we're not your crew, and you'd be paying for groundwork you don't value. If you want a patio that's still flat in year five, built by the people who drew it, that's the job.</p>
       <div style="margin-top:24px"><a class="cta-btn" href="#lead" onclick="var f=document.querySelector('form.form-card');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});}">Book my free design consult
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
   </div>
 </section>
 
-<!-- ============ 7. FAQ ============ -->
-<section class="band band--alt">
+<!-- ============ FAQ ============ -->
+<section class="band">
   <div class="wrap">
     <p class="kicker">Common questions</p>
     <h2>Patios and hardscape, answered.</h2>
     <div class="faq">
       <details><summary>Why do patios sink or go uneven?</summary><p>Almost always the base or the water. If the base isn't deep enough or properly compacted, the stone settles unevenly, and if water sits under it, freeze and thaw do the rest. Both are invisible once your patio is down, which is why your build starts there.</p></details>
-      <details><summary>Which material should I use?</summary><p>It depends on how you use the space, how it sits with the house and your budget. You see the options in place on your own yard, in the design, before you choose.</p></details>
+      <details><summary>Which material should I use?</summary><p>It depends on how you use the space, how it sits with your house and your budget. You see the options in place on your own yard, in the design, before you choose.</p></details>
       <details><summary>Can you build a patio on a sloped yard?</summary><p>Yes. Most lots around here have some slope. Your levels, steps and drainage get worked out together, and if part of your slope needs holding back, the wall gets designed in with your patio.</p></details>
-      <details><summary>Can you give me a rough number before I commit to anything?</summary><p>Yes. The design consult is free, and we cost from built-in kits, so you get a genuine budget range in minutes rather than weeks. It's a budget, not a final quote. Access, rock and material choices can move it, and we'll tell you which apply to your yard.</p></details>
-      <details><summary>Which towns do you cover?</summary><p>Vernon and the North Okanagan. Coldstream, Lavington, Armstrong, Enderby, Lumby, and up to Salmon Arm and Sicamous. Projects in Kamloops, Kelowna and Penticton get taken on too. Pick your town on the form and you'll hear straight away whether your property is covered.</p></details>
+      <details><summary>Can I get an idea of cost before I commit to anything?</summary><p>Yes. The design consult is free, and your design comes with the cost to build it attached, so you know what your yard costs before anyone digs. Site access, drainage, rock and material choices can move the budget, and you hear which ones apply to your yard at the consult.</p></details>
+      <details><summary>Do you design it and build it?</summary><p>Both. Your patio, paths, steps and walls get designed together and built by the same crew, so you're never stuck between two companies blaming each other.</p></details>
+      <details><summary>Which towns do you cover?</summary><p>Vernon and the North Okanagan. Coldstream, Lavington, Armstrong, Enderby, Lumby, and up to Salmon Arm and Sicamous. Projects in Kamloops, Kelowna and Penticton get taken on too. Pick your town on the form and you'll hear straight away whether your property is in range.</p></details>
       <details><summary>Are you insured?</summary><p>Yes, fully insured. You can get a copy of the certificate of insurance before any work starts.</p></details>
     </div>
   </div>
 </section>
 
-<!-- ============ 8. FINAL CTA ============ -->
+<!-- ============ FINAL CTA ============ -->
 <section class="band final">
   <div class="wrap">
     <h2>Tell us what you're picturing.</h2>

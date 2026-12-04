@@ -67,13 +67,31 @@ PAGES = [
     # Added 2026-11-28 (fleet SEO audit fix pack, audit_sites.md s4 item 1): GSC
     # 90d shows "outdoor kitchens vernon" 47 impressions at position 14 and "patio
     # design vernon" 31 at 29, with no page of their own. DRAFT until John's OK.
-    # patios-hardscape is NOT registered: Halo 100 = NEEDS WORK (Codex R2 B2), so its
-    # source sits in _build/drafts/ (never built, never in the sitemap, never linked).
-    # Registry entry to restore once it scores SHIP + John OKs: see _build/drafts/README.txt.
+    # patios-hardscape: rewritten 2026-12-04 and registered below (was held in
+    # _build/drafts/ after Halo 100 = NEEDS WORK, Codex R2 B2).
     dict(slug="outdoor-kitchens",
          service=("Outdoor Kitchen Design and Construction", "Outdoor kitchen construction"),
          title="Outdoor Kitchens Vernon BC | Designed Into the Whole Yard | Creative Edge",
          desc="Outdoor kitchens designed with the patio, seating, fire and lighting around them, and built by the same crew. Vernon and the North Okanagan. Free design consult."),
+
+    # Added 2026-12-04 (John: "do the service pages"). DRAFT until John's OK; staged on
+    # branch seo/service-pages-2026-12-04, not pushed. GSC 90d (creativeedgeoutdoorliving.ca
+    # + old domain): "patio design vernon" 51 impr pos 28-38; "landscape lighting vernon /
+    # design / coldstream" 15 impr; "front yard landscaping vernon" 17, "garden design vernon" 5.
+    dict(slug="patios-hardscape",
+         service=("Patio and Hardscape Construction", "Hardscape construction"),
+         title="Patios &amp; Hardscape Vernon BC | Paths, Steps, Pool Decks | Creative Edge",
+         desc="Patios, paths, steps and pool decks built from the base up with the drainage planned, so they stay flat. Vernon and the North Okanagan. Free design consult."),
+
+    dict(slug="landscape-lighting",
+         service=("Landscape Lighting Design and Installation", "Landscape lighting installation"),
+         title="Landscape Lighting Vernon BC | Planned In, Not Stapled On | Creative Edge",
+         desc="Landscape lighting planned with your yard, so the cable goes in while the beds are open. Features, paths and patios lit in three passes. Vernon and the North Okanagan."),
+
+    dict(slug="planting",
+         service=("Planting and Softscape Installation", "Landscape planting"),
+         title="Planting &amp; Softscape Vernon BC | Plants That Survive August | Creative Edge",
+         desc="Trees, shrubs, beds and lawn chosen for your sun, your slope and the water they will actually get, designed with your whole yard. Vernon and the North Okanagan."),
 
     # ---- blog posts ------------------------------------------------------
     # date = the day the post goes live (America/Vancouver). build.py skips any
