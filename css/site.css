@@ -399,4 +399,7 @@
 
   /* Laura Lights credit sits bottom-left on these photos (client rule: never crop it). Anchor the crop there and lift the caption clear of it. */
   img.ll,.ll img{object-position:left bottom!important}
-  .gal figure.ll figcaption{padding-bottom:30px}
+  /* caption moves to the top and the bottom-left corner goes square, so nothing covers or clips the credit */
+  .gal figure.ll{border-bottom-left-radius:0}
+  .gal figure.ll figcaption{top:0;bottom:auto;padding:12px 16px 22px;background:linear-gradient(180deg,rgba(8,9,11,.92),transparent)}
+  .a01-media:has(img.ll){border-bottom-left-radius:0}
