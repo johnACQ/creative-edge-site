@@ -396,3 +396,7 @@
   .band .h1x{text-shadow:none;max-width:20ch}
   .hero--bright .h1x{text-shadow:0 2px 10px rgba(0,0,0,.35)}
   @media(max-width:860px){ .h1x{font-size:clamp(27px,7.4vw,33px)} }
+
+  /* Laura Lights credit sits bottom-left on these photos (client rule: never crop it). Anchor the crop there and lift the caption clear of it. */
+  img.ll,.ll img{object-position:left bottom!important}
+  .gal figure.ll figcaption{padding-bottom:30px}
