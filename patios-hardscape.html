@@ -33,8 +33,20 @@ window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]
   ['pointerdown','keydown','touchstart','scroll'].forEach(function(e){
     window.addEventListener(e,go,{once:true,passive:true});
   });
-  if(document.readyState==='complete'){setTimeout(go,0);}
-  else{window.addEventListener('load',function(){setTimeout(go,0);});}
+  function later(){
+    var t0=performance.now(), t=setTimeout(go,1500), po;
+    function soon(){ clearTimeout(t); if(po)po.disconnect(); setTimeout(go,0); }
+    try{
+      po=new PerformanceObserver(function(l){
+        l.getEntries().forEach(function(e){
+          if(e.startTime>=t0||(e.element&&e.element.tagName==='IMG')) soon();
+        });
+      });
+      po.observe({type:'largest-contentful-paint',buffered:true});
+    }catch(_){}
+  }
+  if(document.readyState==='complete'){later();}
+  else{window.addEventListener('load',later);}
 })();
 </script>
 <noscript><img height="1" width="1" style="display:none" alt=""
