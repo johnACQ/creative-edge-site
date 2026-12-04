@@ -434,8 +434,10 @@ src="https://www.facebook.com/tr?id=872232952291575&ev=PageView&noscript=1"/></n
 # first. The libraries drain their queues on arrival, so PageView, the AW/GA4
 # config and the submit-time conversion/generate_lead calls all still fire.
 # gclid/wbraid/gbraid/fbclid/utm capture lives in js/site.js and never waited on
-# these libraries. Used only for lp-* pages (no nav); every other page keeps
-# TRACKING_NOTE byte for byte.
+# these libraries. Since 2026-12-04 (John: "load tracking after page") every
+# generated page uses it, not just lp-*. The interaction triggers are deliberate:
+# Chrome stops recording LCP at the first user input, so an input-triggered load
+# cannot cost LCP, and it gets the libraries in sooner for an engaged visitor.
 TRACKING_DEFERRED = """<script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
