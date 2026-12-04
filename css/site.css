@@ -403,3 +403,7 @@
   .gal figure.ll{border-bottom-left-radius:0}
   .gal figure.ll figcaption{top:0;bottom:auto;padding:12px 16px 22px;background:linear-gradient(180deg,rgba(8,9,11,.92),transparent)}
   .a01-media:has(img.ll){border-bottom-left-radius:0}
+
+  /* Laura Lights photos (img/ce-work-*) in post heroes and blog cards: square the corner the credit sits in */
+  .post-hero:has(img.ll),.post-hero:has(img[src*="img/ce-work-"]){border-bottom-left-radius:0}
+  .post-hero img[src*="img/ce-work-"]{object-position:left bottom}
