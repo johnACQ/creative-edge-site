@@ -39,15 +39,17 @@
   var count=document.createElement('div'); count.className='fc-count';
   prog.parentNode.insertBefore(count,prog.nextSibling);
 
-  var scrs=[], cur=0;
+  var scrs=[], cur=0, busy=false; /* busy: one pending advance at a time (double-tap guard) */
   function paint(i){
     for(var p=0;p<total;p++) pips[p].classList.toggle('on',p<=i);
     count.textContent=(i+1)+' of '+total;
   }
   function show(i){
-    cur=i;
+    cur=i; busy=false;
     scrs.forEach(function(s,j){s.classList.toggle('on',j===i);});
     paint(i);
+    var fo=scrs[i]&&(scrs[i].querySelector('.fc-opt[aria-checked="true"]')||scrs[i].querySelector('.fc-opt'));
+    if(fo&&document.activeElement&&f.contains(document.activeElement)){try{fo.focus({preventScroll:true});}catch(_){}}
   }
   qs.forEach(function(o,i){
     if(o.q) o.q.classList.add('fc-native');
@@ -70,12 +72,13 @@
       var t=document.createElement('span'); t.textContent=opt.text;
       r.appendChild(dot); r.appendChild(t);
       r.addEventListener('click',function(){
+        if(busy) return; busy=true;
         o.sel.value=opt.value;
         try{o.sel.dispatchEvent(new Event('change',{bubbles:true}));}catch(_){}
         Array.prototype.forEach.call(list.children,function(x){x.setAttribute('aria-checked',x===r?'true':'false');});
         setTimeout(function(){
           if(i<qs.length-1){show(i+1);}
-          else{next.click(); if(document.getElementById('step2').classList.contains('on')) paint(total-1);}
+          else{next.click(); if(document.getElementById('step2').classList.contains('on')) paint(total-1); busy=false;}
         },180);
       });
       list.appendChild(r);
@@ -83,8 +86,9 @@
     scr.appendChild(list);
     if(o.n==='timeframe'){ /* timeframe has been optional since 2026-08-21: keep a way past it */
       var sk=document.createElement('button'); sk.type='button'; sk.className='fc-skip';
-      sk.textContent='Not sure yet, skip';
+      sk.textContent='Optional, continue';
       sk.addEventListener('click',function(){
+        if(busy) return;
         o.sel.value='';
         Array.prototype.forEach.call(list.children,function(x){x.setAttribute('aria-checked','false');});
         show(i+1);
