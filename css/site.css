@@ -196,6 +196,9 @@
   @media(max-width:860px){
     .hero__grid{grid-template-columns:1fr;grid-template-areas:"copy" "form" "support";gap:18px;padding:18px 0 36px}
     .hero__bg::after{background:linear-gradient(0deg,rgba(10,11,13,.97) 30%,rgba(10,11,13,.72) 100%)}
+    /* Mobile speed (2026-12-04): under a 72-97% overlay the photo barely shows but was the LCP element (PSI mobile 9.0s).
+       Hidden on phones so the headline is the LCP. Bright heroes keep their photo. */
+    .hero:not(.hero--bright) .hero__bg img{display:none}
     .eyebrow{margin-bottom:12px;font-size:11px;padding:5px 11px}
     h1{font-size:clamp(27px,7.4vw,33px)}
     .hero p.sub{margin-top:0;font-size:15.5px}
