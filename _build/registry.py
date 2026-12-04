@@ -101,11 +101,6 @@ PAGES = [
          title="Landscaping Coldstream BC | Built for Your Slope | Creative Edge",
          desc="Landscape design and build for Coldstream yards: retaining walls, drainage, patios, pools, planting and lighting planned around your slope and your view. Free design consult."),
 
-    dict(slug="pools-kelowna",
-         service=("Pool, Spa and Cold Plunge Installation in Kelowna", "Swimming pool installation"),
-         title="Pools Kelowna BC | Pool + Whole Yard, One Crew | Creative Edge",
-         desc="In-ground pools, spas and cold plunges in Kelowna, designed with the deck, walls, planting and lighting around them. Authorized ImmerSpa installer. Free pool design consult."),
-
     # ---- blog posts ------------------------------------------------------
     # date = the day the post goes live (America/Vancouver). build.py skips any
     # post dated in the future, so the weekly GitHub Action (.github/workflows/
