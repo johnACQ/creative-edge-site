@@ -93,6 +93,19 @@ PAGES = [
          title="Planting &amp; Softscape Vernon BC | Plants That Survive August | Creative Edge",
          desc="Trees, shrubs, beds and lawn chosen for your sun, your slope and the water they will actually get, designed with your whole yard. Vernon and the North Okanagan."),
 
+    # Town pages added 2026-12-04 (John: "yes please" to the we-can-do-now SEO list). DRAFT until
+    # John's OK; branch seo/town-pages-2026-12-04. GSC 90d: "coldstream landscaping" 28 impr pos 17.8.
+    # pools-kelowna is the ORGANIC page; lp-kelowna-pools stays the noindexed paid LP.
+    dict(slug="landscaping-coldstream",
+         service=("Landscape Design and Construction in Coldstream", "Landscaping"),
+         title="Landscaping Coldstream BC | Built for Your Slope | Creative Edge",
+         desc="Landscape design and build for Coldstream yards: retaining walls, drainage, patios, pools, planting and lighting planned around your slope and your view. Free design consult."),
+
+    dict(slug="pools-kelowna",
+         service=("Pool, Spa and Cold Plunge Installation in Kelowna", "Swimming pool installation"),
+         title="Pools Kelowna BC | Pool + Whole Yard, One Crew | Creative Edge",
+         desc="In-ground pools, spas and cold plunges in Kelowna, designed with the deck, walls, planting and lighting around them. Authorized ImmerSpa installer. Free pool design consult."),
+
     # ---- blog posts ------------------------------------------------------
     # date = the day the post goes live (America/Vancouver). build.py skips any
     # post dated in the future, so the weekly GitHub Action (.github/workflows/
