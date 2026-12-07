@@ -71,7 +71,7 @@ PAGES = [
     # _build/drafts/ after Halo 100 = NEEDS WORK, Codex R2 B2).
     dict(slug="outdoor-kitchens",
          service=("Outdoor Kitchen Design and Construction", "Outdoor kitchen construction"),
-         title="Outdoor Kitchens Vernon BC | Designed Into the Whole Yard | Creative Edge",
+         title="Outdoor Kitchens Vernon BC | Design &amp; Build | Creative Edge",
          desc="Outdoor kitchens designed with the patio, seating, fire and lighting around them, and built by the same crew. Vernon and the North Okanagan. Free design consult."),
 
     # Added 2026-12-04 (John: "do the service pages"). DRAFT until John's OK; staged on
