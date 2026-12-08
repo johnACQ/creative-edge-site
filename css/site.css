@@ -168,6 +168,8 @@
   /* brochure sources are square, so this gallery runs 1:1 and doesn't crop them to slivers */
   .gal--built img{aspect-ratio:1}
   .gal--built .w2 img{aspect-ratio:2}
+  .project-photos img{aspect-ratio:1}
+  @media(min-width:861px){.project-photos--three{grid-template-columns:repeat(3,minmax(0,1fr))}}
   .gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 16px 12px;font-size:12.5px;color:#e8edf3;
     background:linear-gradient(0deg,rgba(8,9,11,.92),transparent)}
   .quote{margin-top:30px;border-left:3px solid var(--brand);padding:6px 0 6px 20px;max-width:660px}
