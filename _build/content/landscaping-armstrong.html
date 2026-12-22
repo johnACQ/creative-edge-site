@@ -1,0 +1,229 @@
+<!-- ============ HERO, one-screen fold (form block identical to landscaping-coldstream) ============ -->
+<section class="hero" id="top">
+  <div class="hero__bg"><picture><source media="(max-width:860px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="img/ce-render-putting-green.jpg" sizes="100vw" alt="Design render of a backyard putting green with boulders, beds and a stone path"></picture></div>
+  <div class="wrap">
+    <div class="hero__grid">
+      <div class="h-copy">
+        <h1>Landscaping in Armstrong <span class="em">from weeds to a yard</span></h1>
+        <p class="sub">You bought the space. <b>Now you want a yard you use</b>, not a field you mow.</p>
+        <span class="eyebrow a01-pill"><span class="pip"></span> Design &amp; Build &middot; Armstrong BC</span>
+        <div class="a01-media"><img src="img/ce-acreage-maple-drive.jpg" alt="Looking straight down on a curved concrete driveway lined with red maples, mulched beds and lawn" width="1200" height="675" loading="eager" fetchpriority="high"><div class="a01-cap">Maples planted on an acreage project</div></div>
+        <a href="#lead" class="cta-btn a01-cta" id="a01Cta" onclick="return a01OpenForm(event)">Book my free design consult &rarr;</a>
+      </div>
+
+      <div class="h-support">
+        <div class="htrust">
+          <span class="t"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V5z"/></svg> 20 years in outdoor living</span>
+          <span class="t"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg> Fully insured</span>
+          <span class="t"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21s-7-5.2-7-10a7 7 0 1114 0c0 4.8-7 10-7 10z"/><circle cx="12" cy="11" r="2.4"/></svg> Vernon based</span>
+        </div>
+      </div>
+
+      <div class="h-form">
+        <button type="button" class="a01-close" aria-label="Close" onclick="a01CloseForm()">&times;</button>
+        <form class="form-card" id="lead" method="POST" action="#" novalidate>
+          <div class="fc-h">Book your free design consult</div>
+          <div class="fc-s">Takes 20 seconds. We call you back the same working day.</div>
+          <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="fc-prog"><i class="on" id="pg1"></i><i id="pg2"></i></div>
+
+          <div class="fc-step on" id="step1">
+            <div class="fc-q">What are you looking to build?</div>
+            <select name="reason" required>
+              <option value="" disabled selected>Choose one…</option>
+              <option>Full backyard redo</option>
+              <option>Pool and deck</option>
+              <option>Retaining walls and hardscape</option>
+              <option>Outdoor living space (kitchen, firepit, lighting)</option>
+              <option>Landscape package for a new build</option>
+              <option>Not sure yet, I want ideas</option>
+            </select>
+
+            <div class="fc-q">How soon do you want it done?</div>
+            <select name="timeframe">
+              <option value="" disabled selected>Choose one…</option>
+              <option>As soon as possible</option>
+              <option>In the next month</option>
+              <option>This season</option>
+      <option>Next season</option>
+            </select>
+
+            <div class="fc-q">Where's the property?</div>
+            <select name="town" required>
+              <option value="" disabled selected>Choose your town…</option>
+              <option>Vernon</option>
+              <option>Coldstream</option>
+              <option>Lavington</option>
+              <option>Armstrong</option>
+              <option>Enderby</option>
+              <option>Lumby</option>
+              <option>Salmon Arm</option>
+              <option>Sicamous</option>
+              <option>Kamloops</option>
+              <option>Lake Country</option>
+              <option>Kelowna</option>
+              <option>Penticton</option>
+              <option>Other / nearby</option>
+            </select>
+
+            <button class="fc-btn" type="button" id="fcNext">Continue</button>
+            <div class="fc-err" id="fcErr">Pick an option for each question to continue.</div>
+            <div class="fc-micro">20 years in outdoor living · Fully insured
+              <span style="display:block;margin-top:8px;opacity:.85;font-size:.92em;line-height:1.5">By submitting you agree to receive calls, texts and emails from Creative Edge Outdoor Living about your project. Message and data rates may apply. Reply STOP to opt out.</span>
+            </div>
+          </div>
+
+          <div class="fc-step" id="step2">
+            <button type="button" class="fc-back" id="fcBack">&larr; Back</button>
+            <div class="fc-q" style="margin-top:0">Last step, who should we call?</div>
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+            <label for="email">Email</label>
+            <div class="fc-hint">So we can send your design and budget in writing.</div>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required>
+    <label for="address">Property address</label>
+    <div class="fc-hint">So we can look at the site before we call.</div>
+    <input id="address" name="address" type="text" autocomplete="street-address" required>
+            <button class="fc-btn" type="submit">Book my free design consult</button>
+            <div class="fc-micro">20 years in outdoor living · Fully insured
+              <span style="display:block;margin-top:8px;opacity:.85;font-size:.92em;line-height:1.5">By submitting you agree to receive calls, texts and emails from Creative Edge Outdoor Living about your project. Message and data rates may apply. Reply STOP to opt out.</span>
+            </div>
+          </div>
+        </form>
+
+        <div class="form-card fc-done" id="done" style="margin-top:0">
+          <div class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <div class="fc-h">Got it, thank you.</div>
+          <p style="color:var(--muted);margin-top:8px;font-size:14.5px">We'll call you back to book your free design consult. Want to talk now? Call <a href="tel:+12508126112" style="color:var(--brand-2);font-weight:700">(250) 812 6112</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEM ============ -->
+<section class="band">
+  <div class="wrap">
+    <p class="kicker">Room to get it wrong</p>
+    <h2>A big lot is easy to <span class="em">start in the wrong place</span>.</h2>
+    <p class="lede">You might be on a town lot in Armstrong, or on acreage out in Spallumcheen. The more ground you have, the more ways there are to do it in the wrong order.</p>
+    <div class="pains">
+      <div class="pain"><span class="pi">!</span> <span>You put your lawn in first. Then the digger for your pool drives across it.</span></div>
+      <div class="pain"><span class="pi">!</span> <span>Your trees go in with no water planned, and August finishes them off.</span></div>
+      <div class="pain"><span class="pi">!</span> <span>It's all got beyond you, so your back yard stays a field.</span></div>
+    </div>
+    <div class="callout"><b>You draw the whole property once, then build it in an order that never tears up finished work.</b> The crew that draws your yard is the crew that builds it. And you get called back the same working day.</div>
+  </div>
+</section>
+
+<!-- ============ REAL PROJECT: ACREAGE ============ -->
+<section class="band band--alt">
+  <div class="wrap">
+
+    <div class="split">
+      <div>
+    <p class="kicker">An acreage we rebuilt</p>
+    <h2>The house was done. <span class="em">The land was weeds.</span></h2>
+        <p class="lede">Somebody had thrown seed down after the house was built. What came up was weeds. If your place looks like that, here's what it took to turn it around:</p>
+        <ul class="ticks">
+          <li><b>The drive:</b> big maples down both sides, lit at night.</li>
+          <li><b>The rock:</b> new rock walls, so the outcrop above stays where it is.</li>
+          <li><b>The water:</b> irrigation across the whole property, with tanks underground that collect water for it.</li>
+          <li><b>The lawn:</b> real grass, edged with beds and a path.</li>
+        </ul>
+      </div>
+      <div class="split__media"><img src="img/ce-acreage-lawn-beds.jpg" width="900" height="900" loading="lazy" alt="Curved lawn edge with ornamental grasses, mulched beds and a paver path, seen from above"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCAL RULES ============ -->
+<section class="band">
+  <div class="wrap">
+    <p class="kicker">Check these first</p>
+    <h2>Four local rules that can <span class="em">change your plan</span>.</h2>
+    <div class="svcs svcs--two">
+      <div class="svc"><h3>Farmland reserve</h3><p>Most of Spallumcheen sits in the Agricultural Land Reserve. Bringing fill onto that land is regulated, and so is taking soil off it. Some jobs need a notice filed at least 60 days ahead. Look it up before your first truckload.</p><a class="go" href="https://www.alc.gov.bc.ca/use-of-alr-land/soil-or-fill-use-notice-of-intent/" target="_blank" rel="noopener">Fill rules for reserve land &rarr;</a></div>
+      <div class="svc"><h3>Water for a new lawn</h3><p>New grass needs more water than the normal days allow. The City of Armstrong gives out a permit for that. It lasts up to 21 days. At Stage 3, the City stops giving them out.</p><a class="go" href="https://www.cityofarmstrong.bc.ca/water-conservation/" target="_blank" rel="noopener">City of Armstrong water page &rarr;</a></div>
+      <div class="svc"><h3>Water for a pool</h3><p>On City water, you can fill your pool at Stage 1. At Stage 2, only on your watering days and in the set hours. At Stage 3, you can't fill it.</p></div>
+      <div class="svc"><h3>Outside the City</h3><p>If you're on the Township's water, it has its own stages. Its Stage 2 is hand watering only.</p><a class="go" href="https://spallumcheentwp.bc.ca/water_restrictions.htm" target="_blank" rel="noopener">Spallumcheen water stages &rarr;</a></div>
+    </div>
+    <p class="fine">Read from the City, Township and Province in December 2026. Rules change, so check the links before you book anything.</p>
+  </div>
+</section>
+
+<!-- ============ ORDER OF WORK ============ -->
+<section class="band band--alt">
+  <div class="wrap">
+    <p class="kicker">The order that works</p>
+    <h2>Walk it, draw it, <span class="em">then dig it</span>.</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Your place gets walked, free</h3><p>You show us the gate, the wet spots, the wind, and where you like to sit at night.</p></div>
+      <div class="step"><div class="n">2</div><h3>You see all of it drawn</h3><p>Your whole property in 2D or 3D, with the cost to build it attached. See the <a href="design.html">design packages</a>.</p></div>
+      <div class="step"><div class="n">3</div><h3>Your ground gets done</h3><p>Grading, <a href="retaining-walls.html">walls</a>, drains, pipe, cable, and your <a href="pools.html">pool</a> if you want one.</p></div>
+      <div class="step"><div class="n">4</div><h3>Your finish goes on</h3><p><a href="patios-hardscape.html">Patio</a>, <a href="planting.html">trees and lawn</a> go in last, so nothing drives over them.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROOF ============ -->
+<section class="band">
+  <div class="wrap">
+    <p class="kicker">Creative Edge projects</p>
+    <h2>Under the pretty part, <span class="em">there's a base</span>.</h2>
+    <p class="lede">A base, a pool going in, and one that's just for fun.</p>
+    <div class="gal project-photos project-photos--three">
+      <figure><img src="img/ce-crew-base-gravel.jpg" width="900" height="900" loading="lazy" alt="Rake on a gravel base beside a red string line"><figcaption>Gravel base raked flat before the pavers</figcaption></figure>
+      <figure><img src="img/ce-pool-shell-set.jpg" width="900" height="900" loading="lazy" alt="Blue fibreglass pool shell set in a gravel-lined hole with a lake behind"><figcaption>Pool shell set on its gravel base</figcaption></figure>
+      <figure><img src="img/ce-putting-green.jpg" width="620" height="620" loading="lazy" alt="Backyard putting green with a river rock border"><figcaption>Putting green with a river rock edge</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEW ============ -->
+<section class="band band--alt">
+  <div class="wrap">
+    {{REVIEW:nola}}
+  </div>
+</section>
+
+<!-- ============ OFFER + WHO IT IS NOT FOR ============ -->
+<section class="band">
+  <div class="wrap">
+    <div class="offer">
+      <p class="kicker" style="text-align:center">The offer</p>
+      <h2>A free design consult <span class="em">on your Armstrong property</span>.</h2>
+      <p class="lede" style="margin:16px auto 0">You get your place walked, your ideas put in order, and a straight answer on what it takes. No charge, no obligation.</p>
+      <p class="warn">The honest part: you won't get the cheapest number around from us, and a big property costs more than a small one. If you need a field mowed or a load of topsoil spread, you'd be paying us for design work you don't need. If you want your whole place drawn once and built right, that's the job.</p>
+      <div style="margin-top:24px"><a class="cta-btn" href="#lead" onclick="var f=document.querySelector('form.form-card');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});}">Book my free design consult
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="band band--alt">
+  <div class="wrap">
+    <p class="kicker">Common questions</p>
+    <h2>Landscaping in Armstrong, answered.</h2>
+    <div class="faq">
+      <details><summary>Do you work in Armstrong and Spallumcheen?</summary><p>Yes, both. The office is in Vernon, about 25 minutes down Highway 97A. Pick Armstrong on the form for either one.</p></details>
+      <details><summary>Can you build my acreage in stages?</summary><p>Yes. You get the whole property drawn first. Then you build it in the order that fits your budget, with each stage set up for the next one.</p></details>
+      <details><summary>My septic tank is right where the patio should go. Now what?</summary><p>You may still get your patio. On one Vernon project, the pavers run right over the tank. One section sits in a tray and lifts out, so the tank can still be reached.</p></details>
+      <details><summary>Do you build pools in Armstrong?</summary><p>Yes. You can get an in-ground pool, a spa or a cold plunge, with the deck, walls and planting on the same plan. Creative Edge is an authorized ImmerSpa distributor and certified installer. See <a class="go" href="pools.html">pools, spas and cold plunges</a>.</p></details>
+      <details><summary>Can I get an idea of cost first?</summary><p>Yes. The consult is free, and your design comes with the cost to build it attached. Access, rock and how far pipe has to run can all move it.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="band final">
+  <div class="wrap">
+    <h2>Tell us what you want your place to be.</h2>
+    <p class="lede" style="margin:16px auto 26px">You'll see it drawn, and you'll get a number you can plan around.</p>
+    <a class="cta-btn" href="#lead" onclick="var f=document.querySelector('form.form-card');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});}">Book my free design consult
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>

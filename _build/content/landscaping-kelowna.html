@@ -1,0 +1,211 @@
+<!-- ============ HERO, one-screen fold (form block identical to landscaping-coldstream) ============ -->
+<section class="hero" id="top">
+  <div class="hero__bg"><picture><source media="(max-width:860px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="img/ce-render-valley-dining.jpg" sizes="100vw" alt="Design render of an outdoor dining terrace looking out over a dry valley"></picture></div>
+  <div class="wrap">
+    <div class="hero__grid">
+      <div class="h-copy">
+        <h1>Landscaping in Kelowna <span class="em">with less lawn to water</span></h1>
+        <p class="sub">Keep your grass where your kids play. <b>Turn the rest into patio, shade and stone.</b></p>
+        <span class="eyebrow a01-pill"><span class="pip"></span> Design &amp; Build &middot; Kelowna BC</span>
+        <div class="a01-media"><img src="img/ce-pavers-gravel-pool.jpg" alt="Straight down view of grey pavers, a gravel bed and the corner of a blue pool" width="1200" height="675" loading="eager" fetchpriority="high"><div class="a01-cap">Pavers, rock and pool, Vernon project</div></div>
+        <a href="#lead" class="cta-btn a01-cta" id="a01Cta" onclick="return a01OpenForm(event)">Book my free design consult &rarr;</a>
+      </div>
+
+      <div class="h-support">
+        <div class="htrust">
+          <span class="t"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V5z"/></svg> 20 years in outdoor living</span>
+          <span class="t"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg> Fully insured</span>
+          <span class="t"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21s-7-5.2-7-10a7 7 0 1114 0c0 4.8-7 10-7 10z"/><circle cx="12" cy="11" r="2.4"/></svg> Vernon based</span>
+        </div>
+      </div>
+
+      <div class="h-form">
+        <button type="button" class="a01-close" aria-label="Close" onclick="a01CloseForm()">&times;</button>
+        <form class="form-card" id="lead" method="POST" action="#" novalidate>
+          <div class="fc-h">Book your free design consult</div>
+          <div class="fc-s">Takes 20 seconds. We call you back the same working day.</div>
+          <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="fc-prog"><i class="on" id="pg1"></i><i id="pg2"></i></div>
+
+          <div class="fc-step on" id="step1">
+            <div class="fc-q">What are you looking to build?</div>
+            <select name="reason" required>
+              <option value="" disabled selected>Choose one…</option>
+              <option>Full backyard redo</option>
+              <option>Pool and deck</option>
+              <option>Retaining walls and hardscape</option>
+              <option>Outdoor living space (kitchen, firepit, lighting)</option>
+              <option>Landscape package for a new build</option>
+              <option>Not sure yet, I want ideas</option>
+            </select>
+
+            <div class="fc-q">How soon do you want it done?</div>
+            <select name="timeframe">
+              <option value="" disabled selected>Choose one…</option>
+              <option>As soon as possible</option>
+              <option>In the next month</option>
+              <option>This season</option>
+      <option>Next season</option>
+            </select>
+
+            <div class="fc-q">Where's the property?</div>
+            <select name="town" required>
+              <option value="" disabled selected>Choose your town…</option>
+              <option>Vernon</option>
+              <option>Coldstream</option>
+              <option>Lavington</option>
+              <option>Armstrong</option>
+              <option>Enderby</option>
+              <option>Lumby</option>
+              <option>Salmon Arm</option>
+              <option>Sicamous</option>
+              <option>Kamloops</option>
+              <option>Lake Country</option>
+              <option>Kelowna</option>
+              <option>Penticton</option>
+              <option>Other / nearby</option>
+            </select>
+
+            <button class="fc-btn" type="button" id="fcNext">Continue</button>
+            <div class="fc-err" id="fcErr">Pick an option for each question to continue.</div>
+            <div class="fc-micro">20 years in outdoor living · Fully insured
+              <span style="display:block;margin-top:8px;opacity:.85;font-size:.92em;line-height:1.5">By submitting you agree to receive calls, texts and emails from Creative Edge Outdoor Living about your project. Message and data rates may apply. Reply STOP to opt out.</span>
+            </div>
+          </div>
+
+          <div class="fc-step" id="step2">
+            <button type="button" class="fc-back" id="fcBack">&larr; Back</button>
+            <div class="fc-q" style="margin-top:0">Last step, who should we call?</div>
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+            <label for="email">Email</label>
+            <div class="fc-hint">So we can send your design and budget in writing.</div>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required>
+    <label for="address">Property address</label>
+    <div class="fc-hint">So we can look at the site before we call.</div>
+    <input id="address" name="address" type="text" autocomplete="street-address" required>
+            <button class="fc-btn" type="submit">Book my free design consult</button>
+            <div class="fc-micro">20 years in outdoor living · Fully insured
+              <span style="display:block;margin-top:8px;opacity:.85;font-size:.92em;line-height:1.5">By submitting you agree to receive calls, texts and emails from Creative Edge Outdoor Living about your project. Message and data rates may apply. Reply STOP to opt out.</span>
+            </div>
+          </div>
+        </form>
+
+        <div class="form-card fc-done" id="done" style="margin-top:0">
+          <div class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <div class="fc-h">Got it, thank you.</div>
+          <p style="color:var(--muted);margin-top:8px;font-size:14.5px">We'll call you back to book your free design consult. Want to talk now? Call <a href="tel:+12508126112" style="color:var(--brand-2);font-weight:700">(250) 812 6112</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEM ============ -->
+<section class="band">
+  <div class="wrap">
+    <p class="kicker">The lawn problem</p>
+    <h2>You're watering grass <span class="em">nobody walks on</span>.</h2>
+    <p class="lede">The Okanagan has less water per person than anywhere else in Canada, says the Okanagan Basin Water Board. Lawns and gardens are the second biggest use of it. So in a dry summer your watering days can get cut.</p>
+    <div class="pains">
+      <div class="pain"><span class="pi">!</span> <span>Your front lawn gets watered, mowed and looked at. That's all you get from it.</span></div>
+      <div class="pain"><span class="pi">!</span> <span>August comes, your watering days drop, and it goes brown anyway.</span></div>
+      <div class="pain"><span class="pi">!</span> <span>Your house looks exposed to the street, and a lawn does nothing about it.</span></div>
+      <div class="pain"><span class="pi">!</span> <span>You've got no shade to sit in at four in the afternoon.</span></div>
+    </div>
+    <div class="callout"><b>Start with what you do out there.</b> You eat, you swim, you sit, you kick a ball. Each one gets the space it needs. Grass only goes where somebody uses it.</div>
+  </div>
+</section>
+
+<!-- ============ THREE PARTS ============ -->
+<section class="band band--alt">
+  <div class="wrap">
+    <p class="kicker">Grass, stone, green</p>
+    <h2>Three parts, <span class="em">each with a job</span>.</h2>
+    <div class="svcs">
+      <div class="svc"><h3>A small lawn you use</h3><p>Big enough for your kids and your dog. Shaped so it's quick to water and quick to mow.</p></div>
+      <div class="svc"><h3>Hard ground that earns its keep</h3><p>Your patio, your path, your fire pit, your kitchen. None of it needs a sprinkler.</p><a class="go" href="patios-hardscape.html">Patios and hardscape &rarr;</a></div>
+      <div class="svc"><h3>Beds that cope</h3><p>Trees first, for your shade. Then tough plants, picked for the water they'll really get.</p><a class="go" href="planting.html">Planting &rarr;</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCAL DETAILS ============ -->
+<section class="band">
+  <div class="wrap">
+    <p class="kicker">Kelowna details</p>
+    <h2>Four things that <span class="em">catch you out</span>.</h2>
+    <div class="svcs svcs--two">
+      <div class="svc"><h3>Who sells you water</h3><p>Kelowna has more than one water supplier, and each one posts its own rules. Find yours before you plan your beds.</p><a class="go" href="https://www.makewaterwork.ca/news/local-water-restrictions/" target="_blank" rel="noopener">Find your supplier's rules &rarr;</a></div>
+      <div class="svc"><h3>Filling a pool</h3><p>In August 2026, Rutland Waterworks stopped its customers filling pools. All it allowed was a small top-up to protect the equipment. Ask your supplier before you pick a month.</p><a class="go" href="https://www.rutlandwaterworks.com/get-in-touch/news/story/85/STAGE_2_RESTRICTIONS_NOW_IN_EFFECT/" target="_blank" rel="noopener">Rutland Waterworks notice &rarr;</a></div>
+      <div class="svc"><h3>Frost on the flats</h3><p>At Kelowna airport, on the valley floor, the last spring frost comes around May 10 on average. At a higher station in Winfield it's about three weeks sooner. So ask about your own street before you plant early.</p></div>
+      <div class="svc"><h3>Fire season</h3><p>FireSmart BC wants 1.5 m around your house with nothing in it that burns. Stone, gravel and pavers do that job, and they look like you meant it.</p><a class="go" href="https://firesmartbc.ca/landscaping-hub/landscaping-best-practices/" target="_blank" rel="noopener">FireSmart yard guide &rarr;</a></div>
+    </div>
+    <p class="fine">Frost dates: Environment and Climate Change Canada climate normals, 1981 to 2010. Water and FireSmart pages read December 2026. Walls, pools and fences have their own City rules, so ask the City about your lot too.</p>
+  </div>
+</section>
+
+<!-- ============ PROOF ============ -->
+<section class="band band--alt">
+  <div class="wrap">
+    <p class="kicker">Creative Edge projects</p>
+    <h2>Stone, rock and <span class="em">a bit of green</span>.</h2>
+    <p class="lede">Your Kelowna yard gets planned the same way: what you'll use first, then what grows around it.</p>
+    <div class="gal project-photos project-photos--three">
+      <figure><img src="img/ce-rock-bed-planting.jpg" width="900" height="900" loading="lazy" alt="Crushed rock bed with young shrubs beside a curved stone path"><figcaption>Rock bed with young shrubs and a stone path</figcaption></figure>
+      <figure><img src="img/ce-outdoor-kitchen.jpg" width="484" height="484" loading="lazy" alt="Built in outdoor kitchen with a grill, stone counter and paver patio"><figcaption>Outdoor kitchen on a paver patio</figcaption></figure>
+      <figure><img src="img/ce-pool-corner-coping.jpg" width="900" height="900" loading="lazy" alt="Corner of a blue pool with speckled stone coping and large grey pavers"><figcaption>Pool edge and pavers up close</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POOLS ============ -->
+<section class="band">
+  <div class="wrap">
+    <p class="kicker">Want a pool too?</p>
+    <h2>Your pool goes <span class="em">on the same plan</span>.</h2>
+    <p class="lede">A pool gives you a reason to be out there in July. You'll find deck, timing and ImmerSpa details on the <a class="go" href="pools-kelowna.html">Kelowna pools page</a>. You'll still get one plan and one crew.</p>
+    <div style="margin-top:34px">{{REVIEW:nola}}</div>
+  </div>
+</section>
+
+<!-- ============ OFFER + WHO IT IS NOT FOR ============ -->
+<section class="band band--alt">
+  <div class="wrap">
+    <div class="offer">
+      <p class="kicker" style="text-align:center">The offer</p>
+      <h2>A free design consult <span class="em">in your Kelowna yard</span>.</h2>
+      <p class="lede" style="margin:16px auto 0">You get your yard walked, your sun and shade looked at, and a straight answer on what's worth keeping. No charge, no obligation.</p>
+      <p class="warn">The honest part: you won't get the cheapest quote in Kelowna from us. And less lawn isn't no work, because you still have to weed your beds. If you want sod and a sprinkler by Friday, we're not your crew, and you'd be paying for a plan you won't use. If you want a yard you use more and water less, that's the job.</p>
+      <div style="margin-top:24px"><a class="cta-btn" href="#lead" onclick="var f=document.querySelector('form.form-card');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});}">Book my free design consult
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="band">
+  <div class="wrap">
+    <p class="kicker">Common questions</p>
+    <h2>Landscaping in Kelowna, answered.</h2>
+    <div class="faq">
+      <details><summary>You're in Vernon. Do you do yards in Kelowna?</summary><p>Yes, yards and pools. Pick Kelowna on the form and you'll get a call back the same working day.</p></details>
+      <details><summary>Does less lawn just mean rock everywhere?</summary><p>It shouldn't. Rock with nothing in it gets hot and looks empty. Your trees and shrubs do the work, and the rock fills in between them.</p></details>
+      <details><summary>Do I have to rip out all my grass?</summary><p>No. Keep the part you use. You can shrink the rest a piece at a time, as long as it's all drawn first.</p></details>
+      <details><summary>Is there any help with the cost of low-water plants?</summary><p>Maybe. A Water Smart rebate has been on offer in Kelowna for drought-tolerant plants and irrigation controllers. Check it's still open before you buy. There's a note on the <a class="go" href="https://www.glenmoreellison.com/" target="_blank" rel="noopener">Glenmore-Ellison water page</a>.</p></details>
+      <details><summary>Can I get a price before I commit?</summary><p>Yes. Your consult is free, and your design comes with the cost to build it attached. The stone you pick and how a machine gets in are what move it.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="band final">
+  <div class="wrap">
+    <h2>Tell us what you'd do with the space.</h2>
+    <p class="lede" style="margin:16px auto 26px">You'll see your yard drawn, and you'll get a number you can plan around.</p>
+    <a class="cta-btn" href="#lead" onclick="var f=document.querySelector('form.form-card');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});}">Book my free design consult
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>

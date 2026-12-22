@@ -115,7 +115,7 @@ STAGING = False
 # Towns served.
 TOWNS = ["Vernon", "Coldstream", "Lavington", "Armstrong",
          "Enderby", "Lumby", "Salmon Arm", "Sicamous",
-         "Kamloops", "Kelowna", "Penticton"]
+         "Kamloops", "Kelowna", "Penticton", "Lake Country"]
 
 # Schema areaServed follows the service area on the live Google profile, so a town
 # is added here only once the profile lists it. Change both together.
@@ -147,10 +147,20 @@ SERVICE_LINKS = [
     ("patios-hardscape.html", "Patios &amp; hardscape"),
     ("landscape-lighting.html", "Landscape lighting"),
     ("planting.html",         "Planting"),
-    ("landscaping-coldstream.html", "Coldstream landscaping"),
-    ("pools-kelowna.html",    "Kelowna pools"),
     ("design.html",           "Landscape design"),
     ("commercial.html",       "Commercial"),
+]
+
+# Town pages, on their own footer row (2026-12-21) so the services row stays short.
+TOWN_LINKS = [
+    ("landscaping-coldstream.html",   "Coldstream"),
+    ("landscaping-armstrong.html",    "Armstrong"),
+    ("landscaping-lumby.html",        "Lumby"),
+    ("landscaping-enderby.html",      "Enderby"),
+    ("landscaping-salmon-arm.html",   "Salmon Arm"),
+    ("landscaping-lake-country.html", "Lake Country"),
+    ("landscaping-kelowna.html",      "Kelowna"),
+    ("pools-kelowna.html",            "Kelowna pools"),
 ]
 
 # Canonical host for structured data. NON-www deliberately: the live server
@@ -160,8 +170,8 @@ CANONICAL = "https://creativeedgeoutdoorliving.ca"
 
 # `name` is the trading name and `legalName` the registered company. alternateName keeps
 # the former trading name so search engines connect the two.
-# No aggregateRating or Review node here, ever: Google does not accept a business
-# marking up reviews of itself.
+# No aggregateRating or Review node here, ever: the Google reviews are shown on the page
+# (reviews.py), but Google does not accept a business marking up reviews of itself.
 # Address, hours and map match the live Google profile. Change them together.
 # LocalBusiness + HomeAndConstructionBusiness is the valid schema.org pair for this trade;
 # there is no LandscapingBusiness type.
@@ -216,6 +226,12 @@ CRUMB_PARENT = {
     "landscape-lighting": "services",
     "planting": "services",
     "landscaping-coldstream": "services",
+    "landscaping-armstrong": "services",
+    "landscaping-lumby": "services",
+    "landscaping-enderby": "services",
+    "landscaping-salmon-arm": "services",
+    "landscaping-lake-country": "services",
+    "landscaping-kelowna": "services",
     "pools-kelowna": "pools",
     "blog-landscape-design-vernon": "blog",
     "blog-immerspa-pools-spas": "blog",
@@ -522,8 +538,10 @@ def footer(with_nav=True):
     # footer of every nav page, so no service page depends on one tile to be found.
     svc = "".join(f'<a href="{h}">{label}</a><span>·</span>' for h, label in SERVICE_LINKS
                   ).removesuffix("<span>·</span>")
+    towns = "".join(f'<span>·</span><a href="{h}">{label}</a>' for h, label in TOWN_LINKS)
     navrow = (f'\n  <div class="wrap fl" style="margin-top:12px">{cols}</div>'
               f'\n  <div class="wrap fl" style="margin-top:12px">{svc}</div>'
+              f'\n  <div class="wrap fl" style="margin-top:12px"><span>Landscaping near you</span>{towns}</div>'
               if with_nav else "")
     # Row 1 names the BUSINESS, so it carries the trading brand. The copyright
     # line below names the LEGAL ENTITY and keeps "Creative Edge Landscaping
@@ -555,11 +573,50 @@ def strip_comments(html):
     return _COMMENT_INLINE.sub("", html)
 
 
+# GOOGLE REVIEWS (2026-12-21). Words live once, in reviews.py. A content file asks for
+# them with {{REVIEWS}} (all of them, plain band), {{REVIEWS alt}} (same, alternate
+# band) or {{REVIEW:key}} (one card, for a page that carries a single review).
+def _review_card(r):
+    words = "<br>".join(html.escape(x, quote=False)
+                        for x in re.split(r"\n+", r["text"].strip()))
+    return (f'<figure class="rv"><div class="rv-s" role="img" aria-label="{r["stars"]} out of 5 stars">'
+            f'{"&#9733;" * r["stars"]}</div>'
+            f'<blockquote>{words}</blockquote>'
+            f'<figcaption><b>{r["name"]}</b> Google review, {r["when"]}</figcaption></figure>')
+
+
+def expand_reviews(body):
+    import reviews
+    head_line = f"{reviews.RATING} from {reviews.COUNT} Google reviews"
+    link = (f'<a class="go" href="{GBP_MAPS_URI}" target="_blank" rel="noopener">'
+            'Read them on Google &rarr;</a>')
+    assert len(reviews.REVIEWS) == reviews.COUNT, "reviews.py: COUNT does not match REVIEWS"
+
+    def block(m):
+        cards = "\n      ".join(_review_card(r) for r in reviews.REVIEWS)
+        return (f'<section class="band{" band--alt" if m.group(1) else ""}" id="reviews">\n'
+                '  <div class="wrap">\n'
+                '    <p class="kicker">In their words</p>\n'
+                f'    <h2>{head_line.replace(reviews.RATING, f"""<span class="em">{reviews.RATING}</span>""", 1)}</h2>\n'
+                f'    <div class="rvs">\n      {cards}\n    </div>\n'
+                f'    <p class="rv-link">{link}</p>\n'
+                '  </div>\n</section>')
+
+    def one(m):
+        r = next(x for x in reviews.REVIEWS if x["key"] == m.group(1))
+        return (f'<div class="rv-one"><p class="kicker">{head_line}</p>\n'
+                f'      {_review_card(r)}\n      <p class="rv-link">{link}</p></div>')
+
+    body = re.sub(r"\{\{REVIEWS( alt)?\}\}", block, body)
+    return re.sub(r"\{\{REVIEW:(\w+)\}\}", one, body)
+
+
 def build_page(slug, title, desc, robots="index,follow", nav=True, service=None,
                titles=None, post=None, cards=None):
     body = (CONTENT / f"{slug}.html").read_text()
     if "{{POST_CARDS}}" in body:
         body = body.replace("{{POST_CARDS}}", cards or "")
+    body = expand_reviews(body)
     crumbs = None
     if titles is not None and slug != "index" and "noindex" not in robots:
         crumbs = breadcrumb_node(slug, title, titles)

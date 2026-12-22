@@ -95,6 +95,37 @@ PAGES = [
          title="Pools Kelowna BC | Pool + Whole Yard, One Crew | Creative Edge",
          desc="In-ground pools, spas and cold plunges in Kelowna, designed with the deck, walls, planting and lighting around them. Authorized ImmerSpa installer. Free pool design consult."),
 
+    # Lake Country carries its own areaServed until the Google profile lists it.
+    dict(slug="landscaping-armstrong",
+         service=("Landscape Design and Construction in Armstrong", "Landscaping"),
+         title="Landscaping Armstrong BC | Acreages, Yards &amp; Pools | Creative Edge",
+         desc="Landscape design and build for Armstrong yards and Spallumcheen acreages. Walls, patios, pools, trees and lawn on one plan, plus the farmland and water rules to check first."),
+
+    dict(slug="landscaping-lumby",
+         service=("Landscape Design and Construction in Lumby", "Landscaping"),
+         title="Landscaping Lumby BC | Drainage, Patios &amp; Pools | Creative Edge",
+         desc="Landscape design and build for Lumby yards. Drainage and levels first, then patios, low walls, pools and planting. What the Village allows, in plain words. Free design consult."),
+
+    dict(slug="landscaping-enderby",
+         service=("Landscape Design and Construction in Enderby", "Landscaping"),
+         title="Landscaping Enderby BC | Flat Lots, Patios &amp; Pools | Creative Edge",
+         desc="Landscape design and build for flat Enderby lots. Yards that dry out, covered patios, low walls, pools and planting, plus the City rules to look up first. Free design consult."),
+
+    dict(slug="landscaping-salmon-arm",
+         service=("Landscape Design and Construction in Salmon Arm", "Landscaping"),
+         title="Landscaping Salmon Arm BC | Walls, Steps &amp; Pools | Creative Edge",
+         desc="Landscape design and build for Salmon Arm yards that get real snow. Retaining walls, stone steps, patios, pools and planting, plus what the City asks for. Free design consult."),
+
+    dict(slug="landscaping-lake-country",
+         service=("Landscape Design and Construction in Lake Country", "Landscaping", ["Lake Country"]),
+         title="Landscaping Lake Country BC | Hillside Yards &amp; Pools | Creative Edge",
+         desc="Hillside yards and pools in Winfield, Oyama, Carr's Landing and Okanagan Centre, drawn so you keep your lake view. Walls, patios, steps and planting. Free design consult."),
+
+    dict(slug="landscaping-kelowna",
+         service=("Landscape Design and Construction in Kelowna", "Landscaping"),
+         title="Landscaping Kelowna BC | Less Lawn, More Yard | Creative Edge",
+         desc="Landscape design and build in Kelowna. Less lawn to water, more patio, shade and planting, with walls, lighting and a pool on the same plan. Free design consult."),
+
     # ---- blog posts ------------------------------------------------------
     # date = the day the post goes live (America/Vancouver). build.py skips any
     # post dated in the future, so the weekly GitHub Action (.github/workflows/
