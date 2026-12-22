@@ -7,7 +7,7 @@ across 17 files.
 
 PARITY NOTE: the old WordPress site's 8 nav tabs were Home, About, Services,
 Pools & Spas, Design, Our Work, Blog, Contact. All 8 are reproduced. Commercial
-is added (John's call, Jul 31 2026). Privacy Policy and Thank You are carried
+is added. Privacy Policy and Thank You are carried
 over as unlinked-from-nav utility pages, same as his site.
 """
 
@@ -64,20 +64,11 @@ PAGES = [
          title="Outdoor Living Spaces Vernon BC | Kitchens, Firepits, Lighting",
          desc="Outdoor kitchens, firepits, patios and lighting designed as one space. Vernon and the North Okanagan, designed and built by one crew."),
 
-    # Added 2026-11-28 (fleet SEO audit fix pack, audit_sites.md s4 item 1): GSC
-    # 90d shows "outdoor kitchens vernon" 47 impressions at position 14 and "patio
-    # design vernon" 31 at 29, with no page of their own. DRAFT until John's OK.
-    # patios-hardscape: rewritten 2026-12-04 and registered below (was held in
-    # _build/drafts/ after Halo 100 = NEEDS WORK, Codex R2 B2).
     dict(slug="outdoor-kitchens",
          service=("Outdoor Kitchen Design and Construction", "Outdoor kitchen construction"),
          title="Outdoor Kitchens Vernon BC | Design &amp; Build | Creative Edge",
          desc="Outdoor kitchens designed with the patio, seating, fire and lighting around them, and built by the same crew. Vernon and the North Okanagan. Free design consult."),
 
-    # Added 2026-12-04 (John: "do the service pages"). DRAFT until John's OK; staged on
-    # branch seo/service-pages-2026-12-04, not pushed. GSC 90d (creativeedgeoutdoorliving.ca
-    # + old domain): "patio design vernon" 51 impr pos 28-38; "landscape lighting vernon /
-    # design / coldstream" 15 impr; "front yard landscaping vernon" 17, "garden design vernon" 5.
     dict(slug="patios-hardscape",
          service=("Patio and Hardscape Construction", "Hardscape construction"),
          title="Patios &amp; Hardscape Vernon BC | Paths, Steps, Pool Decks | Creative Edge",
@@ -93,9 +84,7 @@ PAGES = [
          title="Planting &amp; Softscape Vernon BC | Plants That Survive August | Creative Edge",
          desc="Trees, shrubs, beds and lawn chosen for your sun, your slope and the water they will actually get, designed with your whole yard. Vernon and the North Okanagan."),
 
-    # Town pages added 2026-12-04 (John: "yes please" to the we-can-do-now SEO list). DRAFT until
-    # John's OK; branch seo/town-pages-2026-12-04. GSC 90d: "coldstream landscaping" 28 impr pos 17.8.
-    # pools-kelowna is the ORGANIC page; lp-kelowna-pools stays the noindexed paid LP.
+    # Town pages.
     dict(slug="landscaping-coldstream",
          service=("Landscape Design and Construction in Coldstream", "Landscaping"),
          title="Landscaping Coldstream BC | Built for Your Slope | Creative Edge",
@@ -267,9 +256,7 @@ PAGES = [
          title="Outdoor Living Spaces, Vernon BC | Creative Edge",
          desc="Outdoor kitchens, firepits and lighting designed as one space. Free design consult."),
 
-    # Kelowna pools (John 2026-10-22 after the Blaine meeting): Kelowna city only,
-    # POOL BUILDS ONLY. The Service node's areaServed is Kelowna alone (3rd tuple
-    # item); the business node keeps the full town list like every other page.
+    # Paid Kelowna page. Its Service node covers Kelowna only.
     dict(slug="lp-kelowna-pools", nav=False, robots="noindex",
          service=("Pool Installation in Kelowna", "Swimming pool installation", ["Kelowna"]),
          title="Pool Builds in Kelowna BC | Creative Edge Outdoor Living",

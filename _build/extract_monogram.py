@@ -2,7 +2,7 @@
 """
 Extract the CE hexagon monogram from the client's own vector file.
 
-PROVENANCE. Source is Blaine's own artwork, found in the client's Drive:
+PROVENANCE. Source is the company's own artwork:
   ~/Desktop/apex_clients/creative_edge/assets/brand/CEL_logo_Vector.ai
 It is a PDF-1.6 compatible .ai, 2 pages, 300x150pt:
   page 1 = light colorway (black hexagon, green E, black/green wordmark)

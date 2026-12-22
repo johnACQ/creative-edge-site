@@ -68,7 +68,7 @@ if(typeof module!=='undefined'&&module.exports){module.exports={ceDeriveSource:c
       // LAST-TOUCH: any attribution param counts as a touch, even alone. The
       // whole stored set INCLUDING the stored channel is dropped and rebuilt from
       // this URL only, so ?ad_id=888 after an earlier Google visit is 'website',
-      // never an inherited google-ads (Codex round 2). Click-id cookies stay.
+      // never an inherited google-ads. Click-id cookies stay.
       var hasAttr=CE_ATTR.some(function(k){return p.get(k);});
       if(touch!=='website'||hasAttr){
         CE_ATTR.forEach(function(k){setA('_'+k,p.get(k)||'');});
@@ -118,15 +118,8 @@ if(typeof module!=='undefined'&&module.exports){module.exports={ceDeriveSource:c
     function val(n){var el=this.querySelector('[name="'+n+'"]');return el?el.value:'';}
     val=val.bind(this);
     var reason=val('reason'), timeframe=val('timeframe'), town=val('town');
-    /* EMAIL IS BACK IN THE GATE, 2026-08-23, John's call, at Brad's request.
-       Reversing the 2026-08-21 cut. Reasoning is QUALITY, not volume: Brad answers these
-       himself and vets by email, and someone who will not leave an address is the lead
-       the Sep 3 read is meant to filter out (L0225 judges that read on quality). Bonus:
-       email is the strongest Enhanced Conversions key, so match rates improve too.
-       ⛔ This makes CE's form change TWICE inside one measurement window (Aug 21 cut,
-       Aug 23 restore) — the Sep 3 per-LP read needs BOTH dates as breakpoints (L0195).
-       timeframe stays optional. */
-    /* ADDRESS required 2026-09-06, Brad's ask (L1154): street address so he can look at the property before he calls. */
+    /* Email is required. timeframe stays optional. */
+    /* Street address is required. */
     if(!this.name.value||!this.phone.value||!this.email.value||!this.address.value||!reason||!town){
       this.reportValidity&&this.reportValidity();return;}
     function getC(n){var v=('; '+document.cookie).split('; '+n+'=');return v.length===2?v.pop().split(';').shift():'';}

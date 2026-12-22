@@ -169,7 +169,7 @@ async function payloadTests() {
     console.log('ok  - payload: legacy cookies derive google-ads');
   }
   {
-    // Codex S1: an id-only URL keeps the id (channel stays website)
+    // an id-only URL keeps the id (channel stays website)
     const j = makeJar();
     const p = await submit('https://x.ca/lp-pools.html?ad_id=888', j);
     assert.strictEqual(p.ad_id, '888');
@@ -180,7 +180,7 @@ async function payloadTests() {
     console.log('ok  - payload: ad_id-only URL keeps the id');
   }
   {
-    // Codex round 2: an ID-only visit after a Google visit does not inherit google-ads
+    // an ID-only visit after a Google visit does not inherit google-ads
     const j = makeJar();
     await submit('https://x.ca/lp-pools.html?gclid=G1&utm_source=google&utm_medium=cpc&ad_id=777', j);
     const b = await submit('https://x.ca/lp-pools.html?ad_id=888', j);

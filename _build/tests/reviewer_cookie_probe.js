@@ -1,4 +1,4 @@
-// Codex round-1 repro (S1), copied from the challenge evidence and made asserting.
+// Repro kept from an earlier review, made asserting.
 // Run from the site root: node _build/tests/reviewer_cookie_probe.js
 const fs=require('fs'),vm=require('vm');
 let helpers=fs.readFileSync('_build/tests/test_site_attribution.js','utf8').split('const results = [];')[0];

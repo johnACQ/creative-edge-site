@@ -1,4 +1,4 @@
-/* One question per screen on the paid LPs (L1516, spec PART A0 + A0.1, 2026-12-04).
+/* One question per screen on the paid LPs (2026-12-04).
    Progressive enhancement only. The three <select>s (reason / timeframe / town) stay in
    the form as the ONLY source of truth: same names, same option values. A tap sets the
    select's value; after the last question this file clicks the existing #fcNext, so

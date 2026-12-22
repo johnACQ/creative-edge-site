@@ -2,7 +2,7 @@
 """
 Creative Edge Outdoor Living: site logo assets from the CLIENT'S OFFICIAL files.
 
-SOURCE (Brad Valair email "Creative Logo", 2026-11-27 21:56Z, Gmail 1a21f0311ac88406):
+SOURCE (the official logo files supplied by the company):
   ~/Desktop/apex_clients/creative_edge/assets/brand/official_2026-11-27/
     CreativeEdgeOutdoorLiving_Logo_White+Green.pdf
     CreativeEdgeOutdoorLiving_Logo_Black+Green.pdf

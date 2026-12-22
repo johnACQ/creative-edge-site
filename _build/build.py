@@ -25,7 +25,7 @@ them gets missed. This script owns the shared chrome; page bodies live in
 build/content/<slug>.html and are pure HTML with no template syntax.
 
 THE OWNERSHIP PROMISE IS PRESERVED. Output is plain HTML + one plain CSS file.
-It renders anywhere, with or without this script. Blaine can take the folder and
+It renders anywhere, with or without this script. The owner can take the folder and
 host it on anything. The generator is a convenience for us, never a dependency
 for him. Do not introduce a runtime build step, a JS framework, or a CDN.
 
@@ -43,16 +43,10 @@ import subprocess
 import sys
 from zoneinfo import ZoneInfo
 
-# ⛔ PATHS, changed 2026-09-04. The build source now lives in _build/ and this
-# file sits inside it, so ROOT must climb one level to reach the repo root that
-# GitHub Pages actually publishes. WHY IT MOVED: registry.py was being served
-# publicly at creativeedgeoutdoorliving.ca/registry.py, exposing Apex's internal
-# build notes on the client's own domain. The old guard was `exclude: [build]`
-# in _config.yml, which only ever protected files somebody remembered to name -
-# build.py was caught by prefix luck, registry.py never was. Jekyll ignores ANY
-# directory starting with an underscore, so everything under _build/ is now
-# unpublishable by convention rather than by a list that needs maintaining.
-# ⛔ Do not move build source back to the repo root.
+# PATHS. The build source lives in _build/ and this file sits inside it, so ROOT
+# climbs one level to the repo root that GitHub Pages publishes. Jekyll never serves
+# a directory whose name starts with an underscore. Do not move build source back
+# to the repo root.
 ROOT = pathlib.Path(__file__).parent.parent   # repo root = what Pages serves
 SRC = pathlib.Path(__file__).parent           # _build/, never published
 CONTENT = SRC / "content"
@@ -92,8 +86,8 @@ def asset(rel):
     GitHub Pages sends cache-control: max-age=600 on css/site.css, and browsers
     routinely hold it longer. Because the filename never changes, a CSS edit can
     leave a returning visitor on the OLD stylesheet with the NEW markup — which
-    is exactly how the About stat cards rendered as bare unstyled text for John
-    on 2026-07-31 while the live file was already correct. The hash changes
+    is exactly how the About stat cards rendered as bare unstyled text once
+    while the live file was already correct. The hash changes
     whenever the file does, so the browser is forced to refetch.
     """
     f = ROOT / rel
@@ -102,11 +96,8 @@ def asset(rel):
 
 PHONE_HREF = "+12508126112"
 PHONE_TEXT = "(250) 812 6112"
-IG = "https://www.instagram.com/creative_edge_landscaping_/"
-# Facebook page 404732346210130 (the page CE's Meta ads run from, client record
-# meta.page_id). [v 2026-11-28 curl: facebook.com/404732346210130 301 ->
-# facebook.com/CreativeEdgeLandscaping/, which returns 200]. Added to sameAs on
-# the 2026-11-28 fleet SEO audit (audit_sites.md section 4 item 6).
+IG = "https://www.instagram.com/creative_edge_outdoor_living/"
+# The company's Facebook page, used in sameAs.
 FB = "https://www.facebook.com/CreativeEdgeLandscaping/"
 
 # ⛔ STAGING FLAG — flip to False AT THE DOMAIN CUTOVER, the same minute you
@@ -121,21 +112,13 @@ FB = "https://www.facebook.com/CreativeEdgeLandscaping/"
 # the only thing that actually blocks it. Do not trust the robots.txt file.
 STAGING = False
 
-# The 8 core towns, plus Kamloops, Kelowna and Penticton added 2026-09-29 on
-# JOHN'S EXPLICIT OVERRIDE of the Jul 29 territory lock (asked with the lock quoted:
-# Kelowna and Penticton are KDT's under okanagan_territory_lock_kdt_creative_edge_jul29,
-# and one-trade-per-town is a public term; John chose "Override the lock", loop L1505).
-# Matches Brad's red line. Peachland stays out. Do not change without John.
+# Towns served.
 TOWNS = ["Vernon", "Coldstream", "Lavington", "Armstrong",
          "Enderby", "Lumby", "Salmon Arm", "Sicamous",
          "Kamloops", "Kelowna", "Penticton"]
 
-# SCHEMA_TOWNS (2026-11-28, Codex R1 S2): schema areaServed must match the LIVE
-# GBP serviceArea, which reads Vernon, Coldstream, Lavington, Armstrong, Enderby,
-# Lumby, Salmon Arm, Sicamous, Kelowna [v 2026-11-28 owner API HTTP 200, saved at
-# ~/.claude/apex/challenges/2026-11-28_092759_creative_edge/creative_edge_gbp_live.json].
-# Kamloops + Penticton stay on the form and in FAQ copy (TOWNS, John's L1505
-# override) but are out of schema until the GBP lists them. Change both together.
+# Schema areaServed follows the service area on the live Google profile, so a town
+# is added here only once the profile lists it. Change both together.
 SCHEMA_TOWNS = ["Vernon", "Coldstream", "Lavington", "Armstrong",
                 "Enderby", "Lumby", "Salmon Arm", "Sicamous", "Kelowna"]
 
@@ -175,31 +158,13 @@ SERVICE_LINKS = [
 # an identity, so it must be the URL that actually resolves after cutover.
 CANONICAL = "https://creativeedgeoutdoorliving.ca"
 
-# Legal name from the footer/privacy page; `name` is the real-world trading name
-# that must match GBP EXACTLY (playbook 03: one canonical NAP everywhere).
-# ⚠️ OPEN AS OF 2026-08-07: `name` now carries the locked new brand, but the GBP
-# business title still reads "Creative Edge Landscaping". Until GBP is retitled
-# the two disagree, which is why `alternateName` keeps the old string here — it
-# lets Google reconcile the two names instead of seeing an unrelated business.
-# Retitling GBP is an N6.3 change and belongs to the local-SEO pass, not to this
-# file. Delete alternateName once GBP has been retitled and has settled.
-# ⛔ NO aggregateRating here, ever. Both his GBP listings have ZERO reviews —
-# a rating in schema with nothing behind it is fabricated markup and a Google
-# structured-data penalty. It goes in when real reviews exist, not before.
-# ADDRESS (changed 2026-11-04): Brad asked for the office to show publicly
-# (email 'Address change', Gmail 1a1a4028f894390d). Unit 2 is upstairs in their
-# office building, a boardroom where customers come for meetings, so GBP was
-# switched to CUSTOMER_AND_BUSINESS_LOCATION with storefrontAddress 609
-# Kalamalka Lake Rd, Unit 2 [v 2026-11-04 14:40Z Business Information API PATCH
-# 200]. Schema must match GBP: if the GBP address changes, change it here too.
-# ⛔ There is NO schema.org "LandscapingBusiness" type (schema.org/LandscapingBusiness
-# is a 404, checked 2026-10-07). LocalBusiness + HomeAndConstructionBusiness is the
-# correct, valid pair. Do not "upgrade" it to an invented type.
-#
-# HOURS + MAP are copied from the LIVE managed GBP, locations/10351585789769486524
-# [v 2026-10-07 Business Information API: regularHours Mon-Fri 08:00-17:00,
-# metadata.mapsUri cid=12302154222517633781]. Schema must agree with GBP, so if the
-# GBP hours change, change OPENING_DAYS/HOURS here in the same session.
+# `name` is the trading name and `legalName` the registered company. alternateName keeps
+# the former trading name so search engines connect the two.
+# No aggregateRating or Review node here, ever: Google does not accept a business
+# marking up reviews of itself.
+# Address, hours and map match the live Google profile. Change them together.
+# LocalBusiness + HomeAndConstructionBusiness is the valid schema.org pair for this trade;
+# there is no LandscapingBusiness type.
 GBP_MAPS_URI = "https://maps.google.com/maps?cid=12302154222517633781"
 OPENING_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
 OPENING_HOURS = ("08:00", "17:00")
@@ -282,13 +247,8 @@ def breadcrumb_node(slug, title, titles):
             '"itemListElement":[%s]}' % (CANONICAL, slug, items))
 
 
-# ⛔ FAQ schema is GENERATED FROM THE PAGE'S OWN <details> BLOCKS, never authored
-# here. Google requires FAQPage markup to describe content the visitor can
-# actually see, so deriving it from the rendered content satisfies that by
-# construction rather than by promise. If a content file has no <details>, the
-# page simply gets no FAQPage node. Never hand-write Q&A copy into this file.
-# Added 2026-09-03 (loop L1068): the money pages carried 9 visible Q&As each
-# and none of it was marked up, so an AI engine had no citable passage to lift.
+# FAQ schema is generated from the page's own <details> blocks, never authored here, so
+# the markup always describes what the visitor can see. No <details>, no FAQPage node.
 def faq_node(slug):
     f = CONTENT / f"{slug}.html"
     if not f.exists():
@@ -398,11 +358,8 @@ TRACKING_NOTE = """<!-- ========================================================
        (GA4 stream 15360314212 - created as www.creativeedgelandscaping.ca,
        carries creativeedgeoutdoorliving.ca after the 2026-08 domain migration,
        Phase 2.3 of the runbook), measurement ID G-0YEVFG52V0.
-     Meta pixel 872232952291575: OWNED BY BLAINE'S BUSINESS (resolved
-       2026-08-15, Events Manager dataset read). Head carries base pixel
-       + PageView ONLY. `Lead` fires SERVER-SIDE via Railway CAPI on
-       qualified submits — never add fbq('track','Lead') here, it would
-       double-fire against the CAPI event.
+     Meta pixel 872232952291575: base pixel + PageView only in the head. `Lead`
+       fires server-side on qualified submits, so never add fbq('track','Lead').
      ============================================================ -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18360839838"></script>
 <script>
@@ -425,27 +382,12 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=872232952291575&ev=PageView&noscript=1"/></noscript>"""
 
 
-# PAID-LP TRACKING, DEFERRED LIBRARY LOAD (2026-10-22, deliverable 1.5).
-# PSI mobile put the LCP (the hero__bg image) at 5.5-8.9s: ~650KB of gtag x2 +
-# fbevents + signals config downloaded inside the LCP window. Same tags, same ids,
-# same calls as TRACKING_NOTE: the gtag/fbq/clarity STUBS and the queued
-# config + PageView run inline exactly as before; only the three library <script>
-# tags are injected after window load or on the first interaction, whichever is
-# first. The libraries drain their queues on arrival, so PageView, the AW/GA4
-# config and the submit-time conversion/generate_lead calls all still fire.
-# gclid/wbraid/gbraid/fbclid/utm capture lives in js/site.js and never waited on
-# these libraries. Since 2026-12-04 (John: "load tracking after page") every
-# generated page uses it, not just lp-*. The interaction triggers are deliberate:
-# Chrome stops recording LCP at the first user input, so an input-triggered load
-# cannot cost LCP, and it gets the libraries in sooner for an engaged visitor.
-# 2026-12-04 PM: in browsers that report largest-contentful-paint, the loader waits
-# after load until the main content is ON SCREEN (an LCP entry painted after load,
-# or a big image, >=10% of the viewport, already painted), capped at 1s. PSI showed
-# patios/planting/coldstream painting NOTHING until 2.4s: setTimeout(go,0) on load
-# let the tag scripts' long tasks run before the first frame, so Lighthouse's
-# simulation counted them against LCP (8.6-9.4s). Two animation frames was tried
-# first and lost the race in 1 of 3 local runs. Browsers without LCP entries keep
-# the old on-load start, so they lose nothing (Codex 2026-12-04_143418 B2/S1).
+# DEFERRED TAG LOAD, every page. The gtag/fbq/clarity stubs and the queued config +
+# PageView run inline; the three library <script> tags are injected after the main content
+# has painted, or on the first interaction, whichever is first (capped at 1s after load).
+# The libraries drain their queues on arrival, so nothing is lost. Click-id and utm capture
+# lives in js/site.js and never waited on these libraries. Browsers that do not report
+# largest-contentful-paint start the load on window load.
 TRACKING_DEFERRED = """<script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
@@ -562,16 +504,8 @@ def header(active, nav=True):
   <nav class="mainnav">
     {links}
   </nav>"""
-    # LOCKUP (2026-11-27): img/ce-lockup-white.svg is the client's OFFICIAL logo,
-    # converted 1:1 from the Illustrator PDF Brad sent (text outlined, nothing
-    # redrawn). Regenerate: python3.11 _build/make_official_logo.py
-    # The notes below describe the RETIRED Aug 2026 recreation (ce-wordmark.svg).
-    # OLD LOCKUP. img/ce-wordmark.svg = the client's OWN hexagon monogram (extracted
-    # from CEL_logo_Vector.ai with build/extract_monogram.py, geometry untouched,
-    # fills recoloured to the new brand) + CREATIVE EDGE / OUTDOOR LIVING set in
-    # Oswald 700 and converted to paths. No webfont, no FOUT, renders anywhere.
-    # Proportions are calibrated against the vehicle wrap: 0.70% mean deviation.
-    # Regenerate: python3 build/extract_monogram.py && python3 build/make_wordmark.py
+    # img/ce-lockup-white.svg is the official logo, converted 1:1 from the supplied vector
+    # file. Regenerate: python3.11 _build/make_official_logo.py
     return f"""<header>
   <a href="index.html"><img class="logo" src="{asset('img/ce-lockup-white.svg')}" width="747" height="155" alt="Creative Edge Outdoor Living"></a>{navblock}
   <a class="tel" href="tel:{PHONE_HREF}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.6A2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.6a2 2 0 01-.5 2.1L8 11.5a16 16 0 006 6l1.1-1.1a2 2 0 012.1-.5c.8.3 1.7.5 2.6.6a2 2 0 011.7 2z"/></svg><span>Call </span>{PHONE_TEXT}</a>
@@ -579,11 +513,8 @@ def header(active, nav=True):
 
 
 def footer(with_nav=True):
-    # "Fully insured" is BACKED: Blaine confirmed to John on 2026-07-31 that the
-    # policy is current, and is sending the certificate. Restored on that basis.
-    # If it ever turns out to be lapsed, this line plus the hero trust chip, the
-    # form trust line and the FAQ answer all come straight back out — that is
-    # exactly what KDT cost us ("$5M insured" over a 294-day-expired COI).
+    # "Fully insured" rests on a current certificate of insurance. If cover ever lapses, take
+    # the claim out here, in the hero chip, the form trust line and the FAQs.
     cols = "".join(
         f'<a href="{h}">{label}</a><span>·</span>' for h, label in NAV
     ).rstrip("<span>·</span>")
@@ -613,12 +544,8 @@ def footer(with_nav=True):
 </footer>"""
 
 
-# ⛔ HTML comments NEVER reach the served page (L1489, 2026-09-11). The content
-# sources carry internal notes — held-back testimonials, photo provenance,
-# copyright status, dollar figures — and every one of them was shipping inside
-# the public HTML of the ad landing pages. Notes stay in _build/content where
-# they are useful; the build drops them. Whole-line comments take their line
-# with them so the output does not fill with blank lines.
+# HTML comments never reach the served page: the build drops them, and whole-line comments
+# take their line with them. This repo is public, so private notes do not belong in it at all.
 _COMMENT_LINE = re.compile(r"^[ \t]*<!--.*?-->[ \t]*\n?", re.S | re.M)
 _COMMENT_INLINE = re.compile(r"<!--.*?-->", re.S)
 
@@ -640,8 +567,7 @@ def build_page(slug, title, desc, robots="index,follow", nav=True, service=None,
     parts = [
         head(title, desc, robots, schema_block(slug, service, crumbs, article),
              canon=f"{CANONICAL}/" if slug == "index" else f"{CANONICAL}/{slug}.html",
-             # 2026-12-04 John ("load tracking after page"): every page, not just lp-*. PSI mobile had
-             # patios/planting/walls/coldstream at 8.4-9.0s, LCP image starved by ~640KB of tags.
+             # Tags load after the main content on every page (see TRACKING_DEFERRED).
              defer_tags=True,
              display_font=("a01-media" in body)),
         header(f"{slug}.html", nav=nav),
@@ -777,9 +703,8 @@ def main():
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         '<meta name="robots" content="noindex,follow">\n'
         '<title>Page not found | Creative Edge Outdoor Living</title>\n'
-        # ROOT-RELATIVE on purpose (Codex R1 S4, 2026-11-28; matches the 404
-        # hand-branded in 31f1999): GitHub Pages serves this file at ANY missing
-        # path, so a relative href would resolve to /missing/css/site.css.
+        # ROOT-RELATIVE on purpose: GitHub Pages serves this file at ANY missing path, so a
+        # relative href would resolve to /missing/css/site.css.
         '<link rel="icon" type="image/png" href="/img/favicon-64.png">\n'
         f'<link rel="stylesheet" href="/{asset("css/site.css")}">\n'
         '</head>\n<body id="top">\n'
@@ -810,17 +735,9 @@ def main():
         f"Sitemap: {CANONICAL}/sitemap.xml\n")
     print("wrote robots.txt (allow + sitemap)")
 
-    # ---- cross-client leak guard ------------------------------------------
-    # ⛔ DO NOT REMOVE. Three real leaks shipped to live client sites before this
-    # existed, all written as helpful engineering comments by someone who forgot
-    # the file is public:
-    #   2026-08-30  this site served KDT's name + a territory carve-up
-    #   2026-08-31  js/site.js served "KDT's $452/week of zero"
-    #   2026-08-31  thank-you.html named Dustin
-    # The checker is SHARED (apex_tooling/leak_guard.py) and reads the client
-    # roster from the spine, so it covers clients signed after this was written.
-    # It is deliberately non-fatal here: this build is run mid-measurement-window
-    # and a hard exit could leave a half-written site. It shouts instead.
+    # ---- leak guard ----------------------------------------------------------
+    # Runs a local checker over the built files when it is available on this machine. It does
+    # not stop the build, so read its output before deploying.
     try:
         import subprocess, os
         guard = os.path.expanduser("~/apex_tooling/leak_guard.py")
@@ -839,8 +756,7 @@ def main():
             print(out[:2000])
             print("=" * 70)
         elif "REVIEW" in out:
-            # exit 0, but a human still has to look: bare first names live here,
-            # and the real 2026-08-31 "Dustin" leak was exactly this shape.
+            # exit 0, but a person still has to read these.
             print("\n" + "-" * 70)
             print("⚠️  LEAK GUARD: review-tier hits — LOOK BEFORE DEPLOYING")
             print(out[:1500])
