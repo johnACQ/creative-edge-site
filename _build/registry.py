@@ -92,7 +92,7 @@ PAGES = [
 
     dict(slug="pools-kelowna",
          service=("Pool, Spa and Cold Plunge Installation in Kelowna", "Swimming pool installation"),
-         title="Pools Kelowna BC | Pool + Whole Yard, One Crew | Creative Edge",
+         title="Pools Kelowna BC | Pool &amp; Landscape Design | Creative Edge",
          desc="In-ground pools, spas and cold plunges in Kelowna, designed with the deck, walls, planting and lighting around them. Authorized ImmerSpa installer. Free pool design consult."),
 
     # Lake Country carries its own areaServed until the Google profile lists it.
